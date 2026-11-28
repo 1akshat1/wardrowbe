@@ -1,0 +1,22 @@
+# systemd user service for claude-bridge.
+# Install:
+#   mkdir -p ~/.config/systemd/user
+#   cp claude-bridge.service ~/.config/systemd/user/
+#   cp bridge.env.example ~/.config/claude-bridge.env   # then edit
+#   systemctl --user daemon-reload && systemctl --user enable --now claude-bridge
+#   loginctl enable-linger "$USER"   # keep it running without an open login session
+[Unit]
+Description=claude-bridge (OpenAI-compatible API backed by claude -p)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/wardrowbe/contrib/claude-bridge
+EnvironmentFile=%h/.config/claude-bridge.env
+ExecStart=/usr/bin/python3 bridge.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
