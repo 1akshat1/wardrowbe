@@ -1,0 +1,41 @@
+# Raspberry Pi 5 (2 GB RAM) overrides. Enable with COMPOSE_FILE in .env:
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.pi.yml
+# Hard memory caps keep one container from pushing the Pi into swap thrash.
+# Idle use is far below these; the image worker only grows when background
+# removal (rembg) runs.
+services:
+  postgres:
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+  redis:
+    command: ["redis-server", "--maxmemory", "48mb", "--maxmemory-policy", "allkeys-lru"]
+    deploy:
+      resources:
+        limits:
+          memory: 64M
+  backend:
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+  worker:
+    environment:
+      AI_TAGGING_CONCURRENCY: "1"
+    deploy:
+      resources:
+        limits:
+          memory: 384M
+  image-worker:
+    environment:
+      IMAGE_WORKER_CONCURRENCY: "1"
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+  frontend:
+    deploy:
+      resources:
+        limits:
+          memory: 384M
