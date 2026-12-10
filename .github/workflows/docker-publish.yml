@@ -1,6 +1,9 @@
 name: Docker Publish
 
 on:
+  # Fork: build the Pi's images whenever the pi branch moves.
+  push:
+    branches: [pi]
   release:
     types: [published]
   workflow_call:
