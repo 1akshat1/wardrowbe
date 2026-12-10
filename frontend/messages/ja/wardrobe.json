@@ -48,7 +48,9 @@
     "subtitle": "衣類の写真をアップロード",
     "title": "アイテムを追加",
     "typeLabel": "タイプ（空欄ならAIが検出）",
-    "uploading": "アップロード中..."
+    "uploading": "アップロード中...",
+    "fromSelfie": "鏡の自撮りから追加しますか？",
+    "fromSelfieHint": "着ている服をクローゼットと照合し、新しいものだけ追加してコーデを記録します。"
   },
   "ai": {
     "analysisFailed": "分析失敗",

@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { useDropzone } from 'react-dropzone';
-import { Upload, X, Loader2, CheckCircle2, AlertCircle, Image as ImageIcon } from 'lucide-react';
+import { Upload, X, Loader2, CheckCircle2, AlertCircle, Camera, Image as ImageIcon } from 'lucide-react';
 import { toast } from 'sonner';
 import {
   Dialog,
@@ -45,6 +45,7 @@ import { translateCode, type ErrorTranslator } from '@/lib/errors';
 import { useClothingTypes, useClothingColors } from '@/lib/hooks/use-translated-constants';
 import { ACCEPTED_IMAGE_TYPES } from '@/lib/image-types';
 import { useTranslations } from 'next-intl';
+import { SelfieLogDialog } from '@/components/selfie-log-dialog';
 import { useAiUiEnabled } from '@/lib/hooks/use-features';
 
 interface AddItemDialogProps {
@@ -67,6 +68,7 @@ export function AddItemDialog({ open, onOpenChange }: AddItemDialogProps) {
   const clothingTypes = useClothingTypes();
   const clothingColors = useClothingColors();
   const aiUiEnabled = useAiUiEnabled();
+  const [selfieOpen, setSelfieOpen] = useState(false);
   // Single upload state
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
@@ -247,6 +249,11 @@ export function AddItemDialog({ open, onOpenChange }: AddItemDialogProps) {
     onOpenChange(false);
   };
 
+  const openSelfie = () => {
+    handleClose();
+    setSelfieOpen(true);
+  };
+
   const clearSingleFile = () => {
     setFile(null);
     setPreview(null);
@@ -331,6 +338,21 @@ export function AddItemDialog({ open, onOpenChange }: AddItemDialogProps) {
                     <X className="h-4 w-4" />
                   </Button>
                 </div>
+              )}
+
+              {!preview && aiUiEnabled && (
+                <button
+                  type="button"
+                  onClick={openSelfie}
+                  className="flex w-full items-center gap-3 rounded-lg border p-3 text-left transition-colors hover:bg-muted/50"
+                  data-testid="add-from-selfie"
+                >
+                  <Camera className="h-5 w-5 shrink-0 text-muted-foreground" />
+                  <span className="min-w-0">
+                    <span className="block text-sm font-medium">{t('fromSelfie')}</span>
+                    <span className="block text-xs text-muted-foreground">{t('fromSelfieHint')}</span>
+                  </span>
+                </button>
               )}
 
               <div className="space-y-3">
@@ -630,6 +652,7 @@ export function AddItemDialog({ open, onOpenChange }: AddItemDialogProps) {
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
+    {selfieOpen && <SelfieLogDialog open onClose={() => setSelfieOpen(false)} />}
     </>
   );
 }

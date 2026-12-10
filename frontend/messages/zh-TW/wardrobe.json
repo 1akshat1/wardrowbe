@@ -48,7 +48,9 @@
     "subtitle": "上傳你的衣物照片",
     "title": "新增單品",
     "typeLabel": "類型（留空則由 AI 偵測）",
-    "uploading": "上傳中..."
+    "uploading": "上傳中...",
+    "fromSelfie": "改用鏡子自拍？",
+    "fromSelfieHint": "將你穿的衣服與衣櫥比對，只新增新單品，並記錄這套穿搭。"
   },
   "ai": {
     "analysisFailed": "分析失敗",

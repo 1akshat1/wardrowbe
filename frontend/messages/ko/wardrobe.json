@@ -48,7 +48,9 @@
     "subtitle": "옷 사진을 업로드하세요",
     "title": "아이템 추가",
     "typeLabel": "유형 (비워두면 AI가 감지해요)",
-    "uploading": "업로드 중..."
+    "uploading": "업로드 중...",
+    "fromSelfie": "거울 셀카로 추가할까요?",
+    "fromSelfieHint": "입은 옷을 옷장과 맞춰 보고 새 옷만 추가하며 코디를 기록해요."
   },
   "ai": {
     "analysisFailed": "분석 실패",

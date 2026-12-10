@@ -48,7 +48,9 @@
     "subtitle": "Carica foto dei tuoi capi di abbigliamento",
     "title": "Aggiungi capi",
     "typeLabel": "Tipo (l'IA rileverà se vuoto)",
-    "uploading": "Caricamento in corso..."
+    "uploading": "Caricamento in corso...",
+    "fromSelfie": "Meglio un selfie allo specchio?",
+    "fromSelfieHint": "Abbina ciò che indossi al tuo armadio, aggiunge solo i capi nuovi e registra l'outfit."
   },
   "ai": {
     "analysisFailed": "Analisi fallita",
