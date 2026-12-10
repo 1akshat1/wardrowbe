@@ -174,6 +174,7 @@ export function SelfieLogDialog({ open, onClose }: SelfieLogDialogProps) {
                   <GarmentCrop imageUrl={analysis.image_url} garment={garment} label={label} />
                   <div className="min-w-0 flex-1 space-y-2">
                     <p className="text-sm font-medium">{label}</p>
+                    {garment.candidates.length > 0 && (
                     <div className="flex flex-wrap gap-2">
                       {garment.candidates.map((candidate) => {
                         const selected = choice?.kind === 'item' && choice.itemId === candidate.id;
@@ -203,12 +204,14 @@ export function SelfieLogDialog({ open, onClose }: SelfieLogDialogProps) {
                           </button>
                         );
                       })}
+                    </div>
+                    )}
+                    <div className="flex flex-wrap gap-2">
                       <Button
                         type="button"
                         size="sm"
                         variant={choice?.kind === 'new' ? 'default' : 'outline'}
                         aria-pressed={choice?.kind === 'new'}
-                        className="h-16"
                         onClick={() => setChoice(index, { kind: 'new' })}
                       >
                         <Plus className="mr-1 h-4 w-4" />
@@ -219,7 +222,6 @@ export function SelfieLogDialog({ open, onClose }: SelfieLogDialogProps) {
                         size="sm"
                         variant={choice?.kind === 'skip' ? 'secondary' : 'ghost'}
                         aria-pressed={choice?.kind === 'skip'}
-                        className="h-16"
                         onClick={() => setChoice(index, { kind: 'skip' })}
                       >
                         <X className="mr-1 h-4 w-4" />
