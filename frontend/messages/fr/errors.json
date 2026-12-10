@@ -126,6 +126,7 @@
   "REQUEST_BODY_REQUIRED": "Il manque le corps de la requête.",
   "SCHEDULE_NOT_FOUND": "Programmation introuvable",
   "SELECTED_ITEMS_INCOMPLETE": "Les articles sélectionnés ne forment pas une tenue complète avec le reste de votre garde-robe.",
+  "SELFIE_NOT_FOUND": "Ce selfie a expiré ou a déjà été enregistré. Importez-le à nouveau.",
   "SIGN_IN_FAILED": "Impossible de vous connecter. Veuillez réessayer.",
   "SMTP_NOT_CONFIGURED": "L'envoi d'e-mails n'est pas configuré sur ce serveur.",
   "SOURCE_ARCHIVED": "Cet article est déjà archivé, sa photo ne peut donc plus être divisée.",

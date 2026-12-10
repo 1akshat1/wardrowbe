@@ -27,6 +27,31 @@
   "loadError": "載入歷史紀錄失敗，請重試。",
   "noOutfitsForDate": "{date} 沒有穿搭",
   "outfitCount": "{count, plural, one {# 套穿搭} other {# 套穿搭}}",
+  "selfie": {
+    "addNew": "新單品",
+    "analyzeFailed": "無法讀取這張照片。",
+    "analyzing": "正在辨識你的衣物…",
+    "analyzingHint": "最多可能需要一分鐘。",
+    "choosePhoto": "選擇照片",
+    "confirm": "{count, plural, =0 {請至少選擇一件單品} other {記錄 # 件單品}}{added, plural, =0 {} other {（# 件新單品）}}",
+    "confirmFailed": "無法記錄這套穿搭。",
+    "description": "上傳一張對鏡自拍。我們會找出你穿的衣物，與你的衣櫥比對，只新增你還沒有的單品。",
+    "errors": {
+      "aiUnreachable": "無法連線 AI 服務。請稍後再試。",
+      "rateLimited": "嘗試次數過多。請等一分鐘再試。",
+      "visionDisabled": "AI 照片分析已關閉。"
+    },
+    "garmentLabel": "{number}. {type}",
+    "logged": "已記錄包含 {count} 件單品的穿搭{added, plural, =0 {} other {，# 件已加入衣櫥}}。",
+    "matchHint": "最佳猜測（{percent}% 把握）。如果不對，請點另一張照片。",
+    "noneFound": "這張照片中沒有找到衣物。",
+    "open": "從自拍記錄",
+    "photoHint": "全身對鏡自拍效果最好。",
+    "pickItem": "是{name}",
+    "skip": "略過",
+    "title": "從自拍記錄穿搭",
+    "tryAnother": "換一張照片"
+  },
   "status": {
     "accepted": "已接受",
     "expired": "已過期",

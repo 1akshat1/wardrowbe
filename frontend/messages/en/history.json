@@ -27,6 +27,31 @@
   "loadError": "Failed to load history. Please try again.",
   "noOutfitsForDate": "No outfits for {date}",
   "outfitCount": "{count, plural, one {# outfit} other {# outfits}}",
+  "selfie": {
+    "addNew": "New item",
+    "analyzeFailed": "Couldn't read that photo.",
+    "analyzing": "Finding your clothes…",
+    "analyzingHint": "This can take up to a minute.",
+    "choosePhoto": "Choose a photo",
+    "confirm": "{count, plural, =0 {Pick at least one item} one {Log # item} other {Log # items}}{added, plural, =0 {} other { (# new)}}",
+    "confirmFailed": "Couldn't log this outfit.",
+    "description": "Upload a mirror selfie. We'll find what you're wearing, match it to your wardrobe, and only add pieces you don't have yet.",
+    "errors": {
+      "aiUnreachable": "The AI service couldn't be reached. Try again soon.",
+      "rateLimited": "Too many tries. Wait a minute and try again.",
+      "visionDisabled": "AI photo analysis is turned off."
+    },
+    "garmentLabel": "{number}. {type}",
+    "logged": "Logged an outfit with {count, plural, one {# item} other {# items}}{added, plural, =0 {} other {, # added to your wardrobe}}.",
+    "matchHint": "Best guess ({percent}% sure). Tap another photo if it's wrong.",
+    "noneFound": "No clothes found in this photo.",
+    "open": "Log from selfie",
+    "photoHint": "A full-length mirror selfie works best.",
+    "pickItem": "It's {name}",
+    "skip": "Skip",
+    "title": "Log an outfit from a selfie",
+    "tryAnother": "Try another photo"
+  },
   "status": {
     "accepted": "Accepted",
     "expired": "Expired",

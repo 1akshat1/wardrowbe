@@ -90,6 +90,13 @@ DESCRIPTION_PROMPT = load_prompt("clothing_description")
 DETECTION_PROMPT = render_tagging_prompt(load_prompt("garment_detection")).replace(
     "<<EXAMPLE>>", json.dumps(DETECTION_EXAMPLE)
 )
+# The detection rules say to ignore people, which is right for flat lays; in a selfie the
+# garments are on a person, so this tells the model which ones count.
+SELFIE_DETECTION_NOTE = (
+    "\n\nThis photo is a mirror selfie. Find the garments, footwear and accessories the person "
+    "is WEARING. Ignore the phone, the mirror frame and anything not on the person."
+)
+MATCHING_PROMPT = load_prompt("garment_matching")
 # Localized replies wrap the sentence in their own script's quotes, which would otherwise
 # show inside the quotes the item dialog already draws around the description.
 DESCRIPTION_QUOTES = (('"', '"'), ("“", "”"), ("「", "」"), ("『", "』"), ("«", "»"))
@@ -662,15 +669,18 @@ class AIService:
 
         return tags
 
-    async def detect_garments(self, image_path: str | Path) -> list[DetectedGarment]:
+    async def detect_garments(
+        self, image_path: str | Path, *, selfie: bool = False
+    ) -> list[DetectedGarment]:
         """Ask the vision model where each garment in the photo is. Writes nothing.
 
         Returns no garments when the model finds none or answers with something unreadable;
         raises when no endpoint could be reached at all, so a caller can tell the two apart.
         """
         image_base64 = await asyncio.to_thread(self._preprocess_image, image_path)
+        prompt = DETECTION_PROMPT + SELFIE_DETECTION_NOTE if selfie else DETECTION_PROMPT
         messages = [
-            {"role": "system", "content": DETECTION_PROMPT},
+            {"role": "system", "content": prompt},
             {
                 "role": "user",
                 "content": [
@@ -685,6 +695,32 @@ class AIService:
         if content is None:
             raise error or AIUnusableResponseError("AI returned nothing usable")
         return parse_detection(content)
+
+    async def match_garments(self, comparisons: list[bytes]) -> str:
+        """Ask the vision model which wardrobe item each worn garment is; returns its raw reply.
+
+        Each comparison is one JPEG from `selfie_matcher.compose_comparison`. All garments go in
+        one request so a selfie costs one call however many garments it shows.
+        """
+        content_parts: list[dict] = []
+        for number, jpeg in enumerate(comparisons, start=1):
+            content_parts.append({"type": "text", "text": f"Garment {number}:"})
+            content_parts.append(
+                {
+                    "type": "image_url",
+                    "image_url": {
+                        "url": f"data:image/jpeg;base64,{base64.b64encode(jpeg).decode()}"
+                    },
+                }
+            )
+        messages = [
+            {"role": "system", "content": MATCHING_PROMPT},
+            {"role": "user", "content": content_parts},
+        ]
+        content, error, _ = await self._call_with_fallback(messages, "garment matching")
+        if content is None:
+            raise error or AIUnusableResponseError("AI returned nothing usable")
+        return content
 
     async def check_health(self) -> dict:
         """Check health of all configured AI endpoints."""

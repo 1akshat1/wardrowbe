@@ -27,6 +27,31 @@
   "loadError": "Verlauf konnte nicht geladen werden. Bitte versuche es erneut.",
   "noOutfitsForDate": "Keine Outfits für {date}",
   "outfitCount": "{count, plural, one {# Outfit} other {# Outfits}}",
+  "selfie": {
+    "addNew": "Neues Teil",
+    "analyzeFailed": "Das Foto konnte nicht gelesen werden.",
+    "analyzing": "Kleidung wird erkannt…",
+    "analyzingHint": "Das kann bis zu einer Minute dauern.",
+    "choosePhoto": "Foto auswählen",
+    "confirm": "{count, plural, =0 {Wähle mindestens ein Teil} one {# Teil erfassen} other {# Teile erfassen}}{added, plural, =0 {} other { (# neu)}}",
+    "confirmFailed": "Das Outfit konnte nicht erfasst werden.",
+    "description": "Lade ein Spiegel-Selfie hoch. Wir erkennen, was du trägst, ordnen es deiner Garderobe zu und fügen nur Teile hinzu, die du noch nicht hast.",
+    "errors": {
+      "aiUnreachable": "Der KI-Dienst ist nicht erreichbar. Versuche es bald erneut.",
+      "rateLimited": "Zu viele Versuche. Warte eine Minute und versuche es erneut.",
+      "visionDisabled": "Die KI-Fotoanalyse ist ausgeschaltet."
+    },
+    "garmentLabel": "{number}. {type}",
+    "logged": "Outfit mit {count, plural, one {# Teil} other {# Teilen}} erfasst{added, plural, =0 {} other {, # zur Garderobe hinzugefügt}}.",
+    "matchHint": "Beste Schätzung ({percent}% sicher). Tippe auf ein anderes Foto, falls es falsch ist.",
+    "noneFound": "Auf diesem Foto wurde keine Kleidung gefunden.",
+    "open": "Per Selfie erfassen",
+    "photoHint": "Ein Ganzkörper-Spiegel-Selfie funktioniert am besten.",
+    "pickItem": "Es ist {name}",
+    "skip": "Überspringen",
+    "title": "Outfit per Selfie erfassen",
+    "tryAnother": "Anderes Foto versuchen"
+  },
   "status": {
     "accepted": "Angenommen",
     "expired": "Abgelaufen",

@@ -126,6 +126,7 @@
   "REQUEST_BODY_REQUIRED": "요청에 본문이 없어요.",
   "SCHEDULE_NOT_FOUND": "일정을 찾을 수 없어요",
   "SELECTED_ITEMS_INCOMPLETE": "선택한 아이템은 옷장의 다른 아이템과 합쳐도 완성된 코디가 되지 않아요.",
+  "SELFIE_NOT_FOUND": "이 셀카는 만료되었거나 이미 기록되었습니다. 다시 올려 주세요.",
   "SIGN_IN_FAILED": "로그인하지 못했어요. 다시 시도해 주세요.",
   "SMTP_NOT_CONFIGURED": "이 서버에는 이메일 발송이 설정되어 있지 않아요.",
   "SOURCE_ARCHIVED": "이 아이템은 이미 보관되어 사진을 다시 나눌 수 없습니다.",

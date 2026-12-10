@@ -126,6 +126,7 @@
   "REQUEST_BODY_REQUIRED": "Der Anfrage fehlt der Inhalt.",
   "SCHEDULE_NOT_FOUND": "Zeitplan nicht gefunden",
   "SELECTED_ITEMS_INCOMPLETE": "Die ausgewählten Stücke ergeben mit dem Rest deines Kleiderschranks kein vollständiges Outfit.",
+  "SELFIE_NOT_FOUND": "Dieses Selfie ist abgelaufen oder wurde schon erfasst. Lade es erneut hoch.",
   "SIGN_IN_FAILED": "Die Anmeldung hat nicht geklappt. Bitte versuche es erneut.",
   "SMTP_NOT_CONFIGURED": "Der E-Mail-Versand ist auf diesem Server nicht eingerichtet.",
   "SOURCE_ARCHIVED": "Dieser Artikel ist bereits archiviert, daher kann sein Foto nicht erneut aufgeteilt werden.",

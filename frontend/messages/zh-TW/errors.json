@@ -126,6 +126,7 @@
   "REQUEST_BODY_REQUIRED": "請求缺少內容。",
   "SCHEDULE_NOT_FOUND": "找不到排程",
   "SELECTED_ITEMS_INCOMPLETE": "所選單品與衣櫥中的其他單品無法搭成完整的穿搭。",
+  "SELFIE_NOT_FOUND": "這張自拍已過期或已記錄。請重新上傳。",
   "SIGN_IN_FAILED": "無法登入，請再試一次。",
   "SMTP_NOT_CONFIGURED": "此伺服器尚未設定郵件寄送。",
   "SOURCE_ARCHIVED": "這件單品已封存，無法再次拆分它的照片。",

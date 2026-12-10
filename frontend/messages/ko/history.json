@@ -27,6 +27,31 @@
   "loadError": "기록을 불러오지 못했어요. 다시 시도해 주세요.",
   "noOutfitsForDate": "{date}에 코디가 없어요",
   "outfitCount": "{count, plural, other {코디 #개}}",
+  "selfie": {
+    "addNew": "새 아이템",
+    "analyzeFailed": "이 사진을 읽을 수 없습니다.",
+    "analyzing": "옷을 찾는 중…",
+    "analyzingHint": "최대 1분 정도 걸릴 수 있습니다.",
+    "choosePhoto": "사진 선택",
+    "confirm": "{count, plural, =0 {아이템을 하나 이상 고르세요} other {#개 기록}}{added, plural, =0 {} other { (새 아이템 #개)}}",
+    "confirmFailed": "이 코디를 기록하지 못했습니다.",
+    "description": "거울 셀카를 올려 주세요. 입고 있는 옷을 찾아 옷장과 맞춰 보고, 아직 없는 아이템만 추가합니다.",
+    "errors": {
+      "aiUnreachable": "AI 서비스에 연결할 수 없습니다. 잠시 후 다시 시도하세요.",
+      "rateLimited": "시도가 너무 많습니다. 1분 후에 다시 시도하세요.",
+      "visionDisabled": "AI 사진 분석이 꺼져 있습니다."
+    },
+    "garmentLabel": "{number}. {type}",
+    "logged": "아이템 {count}개로 코디를 기록했습니다{added, plural, =0 {} other {. 옷장에 #개 추가됨}}.",
+    "matchHint": "추정 결과(확신도 {percent}%). 틀리면 다른 사진을 누르세요.",
+    "noneFound": "이 사진에서 옷을 찾지 못했습니다.",
+    "open": "셀카로 기록",
+    "photoHint": "전신 거울 셀카가 가장 좋습니다.",
+    "pickItem": "{name}입니다",
+    "skip": "건너뛰기",
+    "title": "셀카로 코디 기록",
+    "tryAnother": "다른 사진 시도"
+  },
   "status": {
     "accepted": "수락됨",
     "expired": "만료됨",

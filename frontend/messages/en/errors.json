@@ -126,6 +126,7 @@
   "REQUEST_BODY_REQUIRED": "The request is missing its body.",
   "SCHEDULE_NOT_FOUND": "Schedule not found",
   "SELECTED_ITEMS_INCOMPLETE": "The selected items can't make a complete outfit with the rest of your wardrobe.",
+  "SELFIE_NOT_FOUND": "That selfie expired or was already logged. Upload it again.",
   "SIGN_IN_FAILED": "We couldn't sign you in. Please try again.",
   "SMTP_NOT_CONFIGURED": "Email sending isn't set up on this server.",
   "SOURCE_ARCHIVED": "This item is already archived, so its photo cannot be split again.",

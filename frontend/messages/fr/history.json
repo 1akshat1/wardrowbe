@@ -27,6 +27,31 @@
   "loadError": "Échec du chargement de l'historique. Veuillez réessayer.",
   "noOutfitsForDate": "Aucune tenue pour le {date}",
   "outfitCount": "{count, plural, one {# tenue} other {# tenues}}",
+  "selfie": {
+    "addNew": "Nouvelle pièce",
+    "analyzeFailed": "Impossible de lire cette photo.",
+    "analyzing": "Recherche de vos vêtements…",
+    "analyzingHint": "Cela peut prendre jusqu'à une minute.",
+    "choosePhoto": "Choisir une photo",
+    "confirm": "{count, plural, =0 {Choisissez au moins une pièce} one {Enregistrer # pièce} other {Enregistrer # pièces}}{added, plural, =0 {} other { (# nouvelles)}}",
+    "confirmFailed": "Impossible d'enregistrer cette tenue.",
+    "description": "Importez un selfie dans le miroir. Nous repérons ce que vous portez, l'associons à votre garde-robe et n'ajoutons que les pièces que vous n'avez pas encore.",
+    "errors": {
+      "aiUnreachable": "Le service d'IA est injoignable. Réessayez bientôt.",
+      "rateLimited": "Trop d'essais. Attendez une minute et réessayez.",
+      "visionDisabled": "L'analyse photo par IA est désactivée."
+    },
+    "garmentLabel": "{number}. {type}",
+    "logged": "Tenue enregistrée avec {count, plural, one {# pièce} other {# pièces}}{added, plural, =0 {} other {, # ajoutées à votre garde-robe}}.",
+    "matchHint": "Meilleure estimation (sûr à {percent} %). Touchez une autre photo si c'est faux.",
+    "noneFound": "Aucun vêtement trouvé sur cette photo.",
+    "open": "Ajouter depuis un selfie",
+    "photoHint": "Un selfie en pied dans le miroir fonctionne le mieux.",
+    "pickItem": "C'est {name}",
+    "skip": "Ignorer",
+    "title": "Enregistrer une tenue depuis un selfie",
+    "tryAnother": "Essayer une autre photo"
+  },
   "status": {
     "accepted": "Accepté",
     "expired": "Expiré",

@@ -126,6 +126,7 @@
   "REQUEST_BODY_REQUIRED": "Alla richiesta manca il corpo.",
   "SCHEDULE_NOT_FOUND": "Pianificazione non trovata",
   "SELECTED_ITEMS_INCOMPLETE": "I capi selezionati non formano un outfit completo con il resto del guardaroba.",
+  "SELFIE_NOT_FOUND": "Questo selfie è scaduto o è già stato registrato. Caricalo di nuovo.",
   "SIGN_IN_FAILED": "Non siamo riusciti a farti accedere. Riprova.",
   "SMTP_NOT_CONFIGURED": "L'invio di email non è configurato su questo server.",
   "SOURCE_ARCHIVED": "Questo articolo è già archiviato, quindi la sua foto non può essere divisa di nuovo.",
