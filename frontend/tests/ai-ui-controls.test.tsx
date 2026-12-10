@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import type { ReactElement } from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import OutfitsPage from '@/app/dashboard/outfits/page'
@@ -74,6 +74,18 @@ describe.each([true, false])('AI controls with ai_ui_enabled=%s', (aiUiEnabled) 
     expectShown(screen.queryByText('letAiDetect'))
     expectShown(screen.queryByText('typeLabel'))
     expect(screen.getAllByText('selectPlaceholder')).toHaveLength(aiUiEnabled ? 1 : 2)
+  })
+
+  it('add item offers the mirror selfie flow only when the switch is on', () => {
+    const onOpenChange = vi.fn()
+    renderWithAiUi(<AddItemDialog open onOpenChange={onOpenChange} />, aiUiEnabled)
+
+    const entry = screen.queryByTestId('add-from-selfie')
+    expectShown(entry)
+    if (!entry) return
+    fireEvent.click(entry)
+    expect(onOpenChange).toHaveBeenCalledWith(false)
+    expect(screen.getByTestId('selfie-input')).toBeInTheDocument()
   })
 
   it('outfit builder AI button follows the switch', () => {

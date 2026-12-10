@@ -48,7 +48,9 @@
     "subtitle": "Importez des photos de vos vêtements",
     "title": "Ajouter des articles",
     "typeLabel": "Type (l'IA détectera si vide)",
-    "uploading": "Import en cours..."
+    "uploading": "Import en cours...",
+    "fromSelfie": "Plutôt un selfie miroir ?",
+    "fromSelfieHint": "Associe ta tenue à ta garde-robe, n'ajoute que les nouveautés et enregistre la tenue."
   },
   "ai": {
     "analysisFailed": "Analyse échouée",

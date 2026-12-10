@@ -48,7 +48,9 @@
     "subtitle": "Upload photos of your clothing items",
     "title": "Add Items",
     "typeLabel": "Type (AI will detect if empty)",
-    "uploading": "Uploading..."
+    "uploading": "Uploading...",
+    "fromSelfie": "Mirror selfie instead?",
+    "fromSelfieHint": "Match what you're wearing to your closet, add only what's new, and log the outfit."
   },
   "ai": {
     "analysisFailed": "Analysis Failed",
