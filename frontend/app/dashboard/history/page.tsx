@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import { Calendar } from 'lucide-react';
+import { Calendar, Camera } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -25,6 +25,7 @@ import { OutfitHistoryCard } from '@/components/outfit-history-card';
 import { OutfitStatusFilter } from '@/components/outfit-status';
 import { FeedbackDialog } from '@/components/feedback-dialog';
 import { OutfitPreviewDialog } from '@/components/outfit-preview-dialog';
+import { SelfieLogDialog } from '@/components/selfie-log-dialog';
 import { isSameDay, parseISO } from 'date-fns';
 import { formatDate, parseDateString } from '@/lib/utils';
 import { useUserToday } from '@/lib/hooks/use-user';
@@ -116,6 +117,7 @@ export default function HistoryPage() {
   // instead of freezing on the browser's day from the first render.
   const [viewedMonth, setViewedMonth] = useState<{ year: number; month: number } | null>(null);
   const [pickedDate, setPickedDate] = useState<Date | null>(null);
+  const [selfieOpen, setSelfieOpen] = useState(false);
   const year = viewedMonth?.year ?? today.getFullYear();
   const month = viewedMonth?.month ?? today.getMonth() + 1;
   const selectedDate = pickedDate ?? today;
@@ -166,7 +168,12 @@ export default function HistoryPage() {
             {t('subtitle')}
           </p>
         </div>
+        <Button onClick={() => setSelfieOpen(true)}>
+          <Camera className="mr-2 h-4 w-4" />
+          {t('selfie.open')}
+        </Button>
       </div>
+      {selfieOpen && <SelfieLogDialog open onClose={() => setSelfieOpen(false)} />}
 
       {/* Filters */}
       <div className="flex gap-3 flex-wrap">

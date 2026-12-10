@@ -1,3 +1,4 @@
+from collections.abc import Sequence
 from datetime import UTC, date, datetime, timedelta
 from itertools import combinations
 from uuid import UUID
@@ -111,8 +112,16 @@ class StudioService:
         formality: str | None = None,
         palette: list[str] | None = None,
         notes: str | None = None,
+        new_items: Sequence[ClothingItem] = (),
     ) -> Outfit:
-        items = await validate_item_ownership(self.db, user.id, item_ids)
+        """`new_items` are items the caller has just created for this user in this transaction
+        (still being tagged, so not yet `ready`); they join the outfit without the ready check."""
+        items = await validate_item_ownership(self.db, user.id, item_ids) if item_ids else []
+        if any(i.user_id != user.id for i in new_items):
+            raise ItemOwnershipError("one or more items do not belong to the caller")
+        items = items + list(new_items)
+        if not items:
+            raise CodedValueError("items required", code="ITEMS_REQUIRED")
         ordered = self._order_items_canonically(items)
 
         # Marking an undated outfit worn means it was worn today, as wear_today assumes.

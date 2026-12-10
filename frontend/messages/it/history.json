@@ -27,6 +27,32 @@
   "loadError": "Caricamento cronologia fallito. Riprova.",
   "noOutfitsForDate": "Nessun outfit per {date}",
   "outfitCount": "{count, plural, one {# outfit} other {# outfit}}",
+  "selfie": {
+    "addNew": "Nuovo capo",
+    "analyzeFailed": "Impossibile leggere questa foto.",
+    "analyzing": "Ricerca dei tuoi vestiti…",
+    "analyzingHint": "Può richiedere fino a un minuto.",
+    "choosePhoto": "Scegli una foto",
+    "confirm": "{count, plural, =0 {Scegli almeno un capo} one {Registra # capo} other {Registra # capi}}{added, plural, =0 {} other { (# nuovi)}}",
+    "confirmFailed": "Impossibile registrare questo outfit.",
+    "description": "Carica un selfie allo specchio. Troviamo cosa indossi, lo abbiniamo al tuo guardaroba e aggiungiamo solo i capi che non hai ancora.",
+    "errors": {
+      "aiUnreachable": "Il servizio IA non è raggiungibile. Riprova tra poco.",
+      "rateLimited": "Troppi tentativi. Attendi un minuto e riprova.",
+      "visionDisabled": "L'analisi delle foto con IA è disattivata."
+    },
+    "garmentLabel": "{number}. {type}",
+    "logged": "Outfit registrato con {count, plural, one {# capo} other {# capi}}{added, plural, =0 {} other {, # aggiunti al guardaroba}}.",
+    "matchHint": "Ipotesi migliore (sicuro al {percent}%). Tocca un'altra foto se è sbagliata.",
+    "noneFound": "Nessun capo trovato in questa foto.",
+    "open": "Registra da selfie",
+    "photoHint": "Funziona meglio un selfie a figura intera allo specchio.",
+    "pickItem": "È {name}",
+    "skip": "Salta",
+    "title": "Registra un outfit da un selfie",
+    "tryAnother": "Prova un'altra foto",
+    "unsureHint": "Non sono sicuro di questo. Controlla che sia il capo giusto."
+  },
   "status": {
     "accepted": "Accettati",
     "expired": "Scaduti",

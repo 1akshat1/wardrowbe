@@ -27,6 +27,32 @@
   "loadError": "履歴の読み込みに失敗しました。もう一度お試しください。",
   "noOutfitsForDate": "{date}にコーデはありません",
   "outfitCount": "{count, plural, one {# 件のコーデ} other {# 件のコーデ}}",
+  "selfie": {
+    "addNew": "新しいアイテム",
+    "analyzeFailed": "この写真を読み取れませんでした。",
+    "analyzing": "服を探しています…",
+    "analyzingHint": "最大1分ほどかかることがあります。",
+    "choosePhoto": "写真を選ぶ",
+    "confirm": "{count, plural, =0 {アイテムを1つ以上選んでください} other {#点を記録}}{added, plural, =0 {} other {（新規#点）}}",
+    "confirmFailed": "このコーデを記録できませんでした。",
+    "description": "鏡の自撮りをアップロードしてください。着ている服を見つけてワードローブと照合し、まだ持っていないアイテムだけを追加します。",
+    "errors": {
+      "aiUnreachable": "AIサービスに接続できませんでした。しばらくしてからお試しください。",
+      "rateLimited": "試行回数が多すぎます。1分待ってからもう一度お試しください。",
+      "visionDisabled": "AIによる写真分析はオフになっています。"
+    },
+    "garmentLabel": "{number}. {type}",
+    "logged": "{count}点のコーデを記録しました{added, plural, =0 {} other {（#点をワードローブに追加）}}。",
+    "matchHint": "推定（確度{percent}%）。違う場合は別の写真をタップしてください。",
+    "noneFound": "この写真に服が見つかりませんでした。",
+    "open": "自撮りから記録",
+    "photoHint": "全身が写った鏡の自撮りが最適です。",
+    "pickItem": "{name}です",
+    "skip": "スキップ",
+    "title": "自撮りからコーデを記録",
+    "tryAnother": "別の写真を試す",
+    "unsureHint": "これは自信がありません。正しいアイテムか確認してください。"
+  },
   "status": {
     "accepted": "承認済み",
     "expired": "期限切れ",
