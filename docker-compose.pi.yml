@@ -1,5 +1,7 @@
 # Raspberry Pi 5 (2 GB RAM) overrides. Enable with COMPOSE_FILE in .env:
 #   COMPOSE_FILE=docker-compose.yml:docker-compose.pi.yml
+# App images come from this fork's GHCR (built by docker-publish.yml on the
+# pi branch). Pin a build with WARDROWBE_TAG=sha-<full commit sha> in .env.
 # Hard memory caps keep one container from pushing the Pi into swap thrash.
 # Idle use is far below these; the image worker only grows when background
 # removal (rembg) runs.
@@ -16,11 +18,13 @@ services:
         limits:
           memory: 64M
   backend:
+    image: ghcr.io/1akshat1/wardrowbe:backend-${WARDROWBE_TAG:-latest}
     deploy:
       resources:
         limits:
           memory: 512M
   worker:
+    image: ghcr.io/1akshat1/wardrowbe:backend-${WARDROWBE_TAG:-latest}
     environment:
       AI_TAGGING_CONCURRENCY: "1"
     deploy:
@@ -28,6 +32,7 @@ services:
         limits:
           memory: 384M
   image-worker:
+    image: ghcr.io/1akshat1/wardrowbe:backend-${WARDROWBE_TAG:-latest}
     environment:
       IMAGE_WORKER_CONCURRENCY: "1"
     deploy:
@@ -35,6 +40,7 @@ services:
         limits:
           memory: 768M
   frontend:
+    image: ghcr.io/1akshat1/wardrowbe:frontend-${WARDROWBE_TAG:-latest}
     deploy:
       resources:
         limits:
