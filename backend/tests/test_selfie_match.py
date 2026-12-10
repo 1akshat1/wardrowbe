@@ -96,15 +96,20 @@ class TestParseMatches:
         assert first.candidate_index == 2 and first.confidence == 0.8
         assert second.candidate_index is None
 
-    def test_out_of_range_low_confidence_and_garbage_mean_new(self):
+    def test_out_of_range_and_garbage_mean_new(self):
         reply = (
             "Sure! "
             '{"matches": [{"garment": 1, "candidate": 7, "confidence": 0.9},'
-            ' {"garment": 2, "candidate": 1, "confidence": 0.2},'
             ' {"garment": 9, "candidate": 1, "confidence": 1}]}'
         )
-        picks = parse_matches(reply, [3, 3, 3])
-        assert [p.candidate_index for p in picks] == [None, None, None]
+        picks = parse_matches(reply, [3, 3])
+        assert [p.candidate_index for p in picks] == [None, None]
+
+    def test_an_unsure_pick_is_kept_so_an_owned_item_is_not_proposed_as_new(self):
+        (pick,) = parse_matches(
+            '{"matches": [{"garment": 1, "candidate": 2, "confidence": 0.2}]}', [3]
+        )
+        assert pick.candidate_index == 1 and pick.confidence == pytest.approx(0.2)
 
     def test_accepts_strings_and_percentages(self):
         (pick,) = parse_matches('[{"garment": "1", "candidate": "2", "confidence": 85}]', [2])

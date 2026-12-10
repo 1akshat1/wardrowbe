@@ -50,7 +50,8 @@
     "pickItem": "Es ist {name}",
     "skip": "Überspringen",
     "title": "Outfit per Selfie erfassen",
-    "tryAnother": "Anderes Foto versuchen"
+    "tryAnother": "Anderes Foto versuchen",
+    "unsureHint": "Hier bin ich unsicher. Prüfe, ob es das richtige Teil ist."
   },
   "status": {
     "accepted": "Angenommen",

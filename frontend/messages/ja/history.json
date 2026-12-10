@@ -50,7 +50,8 @@
     "pickItem": "{name}です",
     "skip": "スキップ",
     "title": "自撮りからコーデを記録",
-    "tryAnother": "別の写真を試す"
+    "tryAnother": "別の写真を試す",
+    "unsureHint": "これは自信がありません。正しいアイテムか確認してください。"
   },
   "status": {
     "accepted": "承認済み",

@@ -50,7 +50,8 @@
     "pickItem": "C'est {name}",
     "skip": "Ignorer",
     "title": "Enregistrer une tenue depuis un selfie",
-    "tryAnother": "Essayer une autre photo"
+    "tryAnother": "Essayer une autre photo",
+    "unsureHint": "Pas sûr pour celle-ci. Vérifiez que c'est la bonne pièce."
   },
   "status": {
     "accepted": "Accepté",

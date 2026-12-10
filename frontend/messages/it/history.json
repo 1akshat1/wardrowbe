@@ -50,7 +50,8 @@
     "pickItem": "È {name}",
     "skip": "Salta",
     "title": "Registra un outfit da un selfie",
-    "tryAnother": "Prova un'altra foto"
+    "tryAnother": "Prova un'altra foto",
+    "unsureHint": "Non sono sicuro di questo. Controlla che sia il capo giusto."
   },
   "status": {
     "accepted": "Accettati",

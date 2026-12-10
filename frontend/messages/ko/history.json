@@ -50,7 +50,8 @@
     "pickItem": "{name}입니다",
     "skip": "건너뛰기",
     "title": "셀카로 코디 기록",
-    "tryAnother": "다른 사진 시도"
+    "tryAnother": "다른 사진 시도",
+    "unsureHint": "이건 확실하지 않아요. 맞는 아이템인지 확인하세요."
   },
   "status": {
     "accepted": "수락됨",

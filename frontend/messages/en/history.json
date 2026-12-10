@@ -50,7 +50,8 @@
     "pickItem": "It's {name}",
     "skip": "Skip",
     "title": "Log an outfit from a selfie",
-    "tryAnother": "Try another photo"
+    "tryAnother": "Try another photo",
+    "unsureHint": "Not sure about this one. Check it's the right piece."
   },
   "status": {
     "accepted": "Accepted",

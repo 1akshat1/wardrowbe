@@ -22,8 +22,8 @@ from app.utils.garment_vocabulary import ITEM_ROLE
 logger = logging.getLogger(__name__)
 
 MAX_CANDIDATES = 6
-# Below this the model is guessing, so the garment is proposed as new and the user decides.
-MIN_MATCH_CONFIDENCE = 0.5
+# Below this the review screen asks the user to check the pick rather than trust it.
+UNSURE_BELOW = 0.5
 
 # Detector and tagger don't always agree on neighbouring types (a hoodie read as a sweatshirt,
 # an overshirt as a jacket), so a garment is compared against every role it is often mistaken for.
@@ -196,7 +196,7 @@ def _as_confidence(value: object) -> float:
 
 
 def parse_matches(response_text: str, candidate_counts: Sequence[int]) -> list[GarmentMatch]:
-    """One match per garment, in order. Anything unreadable or out of range means "new".
+    """One match per garment, in order. A null, unreadable or out-of-range pick means "new".
 
     `candidate_counts[i]` is how many candidates garment i+1 was shown; the model numbers both
     garments and candidates from 1.
@@ -214,12 +214,10 @@ def parse_matches(response_text: str, candidate_counts: Sequence[int]) -> list[G
                 continue
             candidate = _as_int(entry.get("candidate"))
             confidence = _as_confidence(entry.get("confidence"))
-            if (
-                candidate is None
-                or not 1 <= candidate <= candidate_counts[garment - 1]
-                or confidence < MIN_MATCH_CONFIDENCE
-            ):
-                picks[garment - 1] = GarmentMatch(None, confidence if candidate else 0.0)
+            if candidate is None or not 1 <= candidate <= candidate_counts[garment - 1]:
+                picks[garment - 1] = GarmentMatch(None, confidence if candidate is None else 0.0)
             else:
+                # Even an unsure pick is kept: proposing "new" for a garment the user already
+                # owns is how duplicates get in. The review screen flags it as unsure instead.
                 picks[garment - 1] = GarmentMatch(candidate - 1, confidence)
     return [picks.get(i, GarmentMatch(None, 0.0)) for i in range(len(candidate_counts))]

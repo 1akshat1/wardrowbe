@@ -27,6 +27,9 @@ import {
 } from '@/lib/hooks/use-selfie';
 import { cn } from '@/lib/utils';
 
+// Matches the backend's selfie_matcher.UNSURE_BELOW.
+const UNSURE_BELOW = 0.5;
+
 interface SelfieLogDialogProps {
   open: boolean;
   onClose: () => void;
@@ -228,11 +231,22 @@ export function SelfieLogDialog({ open, onClose }: SelfieLogDialogProps) {
                         {t('skip')}
                       </Button>
                     </div>
-                    {garment.proposal === 'match' && choice?.kind === 'item' && (
-                      <p className="text-xs text-muted-foreground">
-                        {t('matchHint', { percent: Math.round(garment.confidence * 100) })}
-                      </p>
-                    )}
+                    {garment.proposal === 'match' &&
+                      choice?.kind === 'item' &&
+                      choice.itemId === garment.match_item_id && (
+                        <p
+                          className={cn(
+                            'text-xs',
+                            garment.confidence < UNSURE_BELOW
+                              ? 'text-amber-600 dark:text-amber-400'
+                              : 'text-muted-foreground',
+                          )}
+                        >
+                          {garment.confidence < UNSURE_BELOW
+                            ? t('unsureHint')
+                            : t('matchHint', { percent: Math.round(garment.confidence * 100) })}
+                        </p>
+                      )}
                   </div>
                 </li>
               );

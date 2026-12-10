@@ -50,7 +50,8 @@
     "pickItem": "是{name}",
     "skip": "略過",
     "title": "從自拍記錄穿搭",
-    "tryAnother": "換一張照片"
+    "tryAnother": "換一張照片",
+    "unsureHint": "這件不太確定。請確認是不是這件。"
   },
   "status": {
     "accepted": "已接受",
