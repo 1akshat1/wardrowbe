@@ -1,0 +1,22 @@
+# systemd user service for codex-bridge.
+# Install:
+#   mkdir -p ~/.config/systemd/user
+#   cp codex-bridge.service ~/.config/systemd/user/
+#   cp bridge.env.example ~/.config/codex-bridge.env   # then edit, chmod 600
+#   systemctl --user daemon-reload && systemctl --user enable --now codex-bridge
+#   loginctl enable-linger "$USER"   # keep it running without an open login session
+[Unit]
+Description=codex-bridge (garment image renders via codex exec)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/wardrowbe/contrib/codex-bridge
+EnvironmentFile=%h/.config/codex-bridge.env
+ExecStart=/usr/bin/python3 bridge.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

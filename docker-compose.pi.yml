@@ -19,6 +19,9 @@ services:
           memory: 64M
   backend:
     image: ghcr.io/1akshat1/wardrowbe:backend-${WARDROWBE_TAG:-latest}
+    environment:
+      # Clean-image renders via contrib/codex-bridge on the host; unset disables the feature.
+      CODEX_BRIDGE_URL: ${CODEX_BRIDGE_URL:-}
     deploy:
       resources:
         limits:
@@ -34,6 +37,8 @@ services:
   image-worker:
     image: ghcr.io/1akshat1/wardrowbe:backend-${WARDROWBE_TAG:-latest}
     environment:
+      CODEX_BRIDGE_URL: ${CODEX_BRIDGE_URL:-}
+      CODEX_BRIDGE_TOKEN: ${CODEX_BRIDGE_TOKEN:-}
       IMAGE_WORKER_CONCURRENCY: "1"
     deploy:
       resources:

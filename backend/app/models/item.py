@@ -66,6 +66,15 @@ class ClothingItem(Base):
     medium_path: Mapped[str | None] = mapped_column(String(500))
     original_image_path: Mapped[str | None] = mapped_column(String(500))
     image_hash: Mapped[str | None] = mapped_column(String(16), index=True)  # pHash hex string
+    # AI render ("Create clean image"): a generated product photo kept next to the real one.
+    # Only display paths swap to it (when show_render); AI and image ops read the real photo.
+    render_path: Mapped[str | None] = mapped_column(String(500))
+    render_medium_path: Mapped[str | None] = mapped_column(String(500))
+    render_thumbnail_path: Mapped[str | None] = mapped_column(String(500))
+    render_status: Mapped[str | None] = mapped_column(String(16))  # pending | ready | failed
+    render_error: Mapped[str | None] = mapped_column(String(500))
+    render_job_id: Mapped[str | None] = mapped_column(String(64))
+    show_render: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
     # Client-generated idempotency key for the durable bulk-upload queue (frontend
     # IndexedDB record id). Unique per user when set, enforced by a partial index
     # (migration b1c2d3e4f5a6) so a retried/duplicated upload of the same queued

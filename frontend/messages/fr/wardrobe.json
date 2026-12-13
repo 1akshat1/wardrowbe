@@ -396,5 +396,19 @@
     "daysAgo": "Porté il y a {days} j",
     "today": "Porté aujourd'hui",
     "yesterday": "Porté hier"
+  },
+  "render": {
+    "create": "Créer une image nette",
+    "createHint": "L'IA la redessine à plat sur fond blanc. Ta photo reste.",
+    "retry": "Réessayer",
+    "creating": "Création de l'image nette…",
+    "creatingHint": "Environ une minute. Tu peux fermer.",
+    "photo": "Photo",
+    "aiRender": "Rendu IA",
+    "show": "Afficher",
+    "inventedHint": "Les parties cachées sont devinées par l'IA.",
+    "redo": "En créer une nouvelle",
+    "remove": "Supprimer l'image nette",
+    "failed": "Impossible de créer l'image nette."
   }
 }

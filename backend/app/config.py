@@ -174,6 +174,16 @@ class Settings(BaseSettings):
     bg_removal_url: str | None = Field(default=None)  # URL for http provider (e.g. withoutbg)
     bg_removal_api_key: str | None = Field(default=None)  # API key for http provider
 
+    # Garment renders ("Create clean image") via contrib/codex-bridge. Disabled when unset.
+    codex_bridge_url: str | None = Field(default=None)
+    codex_bridge_token: str | None = Field(default=None)
+    # Seconds to wait for one render; the bridge itself gives codex up to 300s.
+    render_timeout: int = Field(default=360, ge=30)
+
+    @property
+    def render_enabled(self) -> bool:
+        return bool(self.codex_bridge_url)
+
     @property
     def effective_ai_vision_enabled(self) -> bool:
         """Whether internal vision (auto-tagging) is active.

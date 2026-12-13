@@ -1,9 +1,12 @@
 import importlib.util
 import json
 from pathlib import Path
+from uuid import uuid4
 
 import pytest
-from sqlalchemy import select, update
+import sqlalchemy as sa
+from sqlalchemy import insert, select, update
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import ClothingItem, User, UserPreference
@@ -14,6 +17,16 @@ REVISION = "952169051179"
 PREVIOUS = "d5e6f7a8b9c0"
 TESTS = Path(__file__).parent
 COLOR_NAME_CASES = json.loads((TESTS / "fixtures" / "color_names.json").read_text())
+OLD_ITEMS = sa.table(
+    "clothing_items",
+    sa.column("id", sa.Uuid),
+    sa.column("user_id", sa.Uuid),
+    sa.column("type", sa.String),
+    sa.column("image_path", sa.String),
+    sa.column("tags", JSONB),
+    sa.column("primary_color", sa.String),
+    sa.column("colors", ARRAY(sa.String)),
+)
 
 
 def _migration(revision: str):
@@ -55,61 +68,58 @@ async def test_remaps_and_deduplicates_colours_idempotently(
 ):
     user_id = test_user.id
     async with migration_downgrade(db_session, PREVIOUS):
-        db_session.add_all(
-            [
-                ClothingItem(
-                    user_id=user_id,
-                    type="pants",
-                    image_path="x.jpg",
-                    primary_color="charcoal",
-                    colors=["charcoal", "gray", "Khaki", "tan", "teal", "army-green", "dark-brown"],
-                ),
-                ClothingItem(
-                    user_id=user_id,
-                    type="shirt",
-                    image_path="y.jpg",
-                    primary_color="light-blue",
-                    colors=["light-blue", "salmon"],
-                ),
-                ClothingItem(
-                    user_id=user_id,
-                    type="jacket",
-                    image_path="w.jpg",
-                    primary_color=" Light Blue ",
-                    colors=[
-                        "Navy",
-                        "NAVY",
-                        "Light Blue",
-                        None,
-                        "light-blue",
-                        "\u00a0\t",
-                        "\u2060",
-                        "Salmon",
-                        "dark\u00a0 blue",
-                        "\tLight  Grey\n",
-                        "\u0130ndigo",
-                    ],
-                ),
-                ClothingItem(
-                    user_id=user_id, type="hat", image_path="z.jpg", primary_color=None, colors=[]
-                ),
-                ClothingItem(
-                    user_id=user_id,
-                    type="scarf",
-                    image_path="v.jpg",
-                    primary_color="\u00a0\u200b\t ",
-                ),
-                UserPreference(
-                    user_id=user_id,
-                    color_favorites=["khaki", "tan", "NAVY", "charcoal", "Army Green"],
-                ),
-            ]
+        # Rows go in through a bare table of old-schema columns: the ORM model carries columns
+        # added after PREVIOUS, which do not exist while the schema is downgraded.
+        items = [
+            {
+                "type": "pants",
+                "image_path": "x.jpg",
+                "primary_color": "charcoal",
+                "colors": ["charcoal", "gray", "Khaki", "tan", "teal", "army-green", "dark-brown"],
+            },
+            {
+                "type": "shirt",
+                "image_path": "y.jpg",
+                "primary_color": "light-blue",
+                "colors": ["light-blue", "salmon"],
+            },
+            {
+                "type": "jacket",
+                "image_path": "w.jpg",
+                "primary_color": " Light Blue ",
+                "colors": [
+                    "Navy",
+                    "NAVY",
+                    "Light Blue",
+                    None,
+                    "light-blue",
+                    "\u00a0\t",
+                    "\u2060",
+                    "Salmon",
+                    "dark\u00a0 blue",
+                    "\tLight  Grey\n",
+                    "\u0130ndigo",
+                ],
+            },
+            {"type": "hat", "image_path": "z.jpg", "primary_color": None, "colors": []},
+            {
+                "type": "scarf",
+                "image_path": "v.jpg",
+                "primary_color": "\u00a0\u200b\t ",
+                "colors": None,
+            },
+        ]
+        await db_session.execute(
+            insert(OLD_ITEMS),
+            [{"id": uuid4(), "user_id": user_id, "tags": {}, **item} for item in items],
+        )
+        db_session.add(
+            UserPreference(
+                user_id=user_id,
+                color_favorites=["khaki", "tan", "NAVY", "charcoal", "Army Green"],
+            )
         )
         await db_session.flush()
-        # The ORM writes the column default for a None list, so NULL arrays need an explicit UPDATE.
-        await db_session.execute(
-            update(ClothingItem).where(ClothingItem.type == "scarf").values(colors=None)
-        )
         await db_session.execute(
             update(UserPreference).where(UserPreference.user_id == user_id).values(color_avoid=None)
         )

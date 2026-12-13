@@ -39,6 +39,12 @@ export interface Item {
   image_url?: string;
   thumbnail_url?: string;
   medium_url?: string;
+  // AI render ("clean image"). image/thumbnail/medium URLs show it when show_render is on.
+  render_status?: 'pending' | 'ready' | 'failed' | null;
+  render_error?: string | null;
+  show_render?: boolean;
+  photo_medium_url?: string | null;
+  render_medium_url?: string | null;
   tags: ItemTags;
   colors: string[];
   primary_color?: string;

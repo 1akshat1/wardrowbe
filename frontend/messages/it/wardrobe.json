@@ -396,5 +396,19 @@
     "daysAgo": "Indossato {days}g fa",
     "today": "Indossato oggi",
     "yesterday": "Indossato ieri"
+  },
+  "render": {
+    "create": "Crea immagine pulita",
+    "createHint": "L'IA lo ridisegna steso su bianco. La tua foto resta.",
+    "retry": "Riprova",
+    "creating": "Creazione immagine pulita…",
+    "creatingHint": "Circa un minuto. Puoi chiudere.",
+    "photo": "Foto",
+    "aiRender": "Render IA",
+    "show": "Mostra",
+    "inventedHint": "Le parti nascoste sono ipotizzate dall'IA.",
+    "redo": "Creane una nuova",
+    "remove": "Rimuovi immagine pulita",
+    "failed": "Impossibile creare l'immagine pulita."
   }
 }

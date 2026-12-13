@@ -396,5 +396,19 @@
     "daysAgo": "{days} 天前穿過",
     "today": "今天穿過",
     "yesterday": "昨天穿過"
+  },
+  "render": {
+    "create": "產生乾淨圖片",
+    "createHint": "AI 會把它平放在白底上重新繪製。原照片會保留。",
+    "retry": "重試",
+    "creating": "正在產生乾淨圖片…",
+    "creatingHint": "大約需要一分鐘，可以先關閉。",
+    "photo": "照片",
+    "aiRender": "AI 圖片",
+    "show": "顯示",
+    "inventedHint": "被遮住的部分由 AI 推測。",
+    "redo": "重新產生",
+    "remove": "刪除乾淨圖片",
+    "failed": "無法產生乾淨圖片。"
   }
 }

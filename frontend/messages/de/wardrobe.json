@@ -396,5 +396,19 @@
     "daysAgo": "Vor {days} T. getragen",
     "today": "Heute getragen",
     "yesterday": "Gestern getragen"
+  },
+  "render": {
+    "create": "Sauberes Bild erstellen",
+    "createHint": "KI zeichnet es flach auf Weiß neu. Dein Foto bleibt.",
+    "retry": "Erneut versuchen",
+    "creating": "Sauberes Bild wird erstellt…",
+    "creatingHint": "Dauert etwa eine Minute. Du kannst das schließen.",
+    "photo": "Foto",
+    "aiRender": "KI-Bild",
+    "show": "Anzeigen",
+    "inventedHint": "Verdeckte Teile errät die KI.",
+    "redo": "Neu erstellen",
+    "remove": "Sauberes Bild entfernen",
+    "failed": "Das saubere Bild konnte nicht erstellt werden."
   }
 }

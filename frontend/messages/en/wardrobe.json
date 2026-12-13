@@ -396,5 +396,19 @@
     "daysAgo": "Worn {days}d ago",
     "today": "Worn today",
     "yesterday": "Worn yesterday"
+  },
+  "render": {
+    "create": "Create clean image",
+    "createHint": "AI redraws it laid flat on white. Your photo stays.",
+    "retry": "Try again",
+    "creating": "Creating clean image…",
+    "creatingHint": "Takes about a minute. You can close this.",
+    "photo": "Photo",
+    "aiRender": "AI render",
+    "show": "Show",
+    "inventedHint": "Hidden parts are guessed by AI.",
+    "redo": "Make a new one",
+    "remove": "Remove clean image",
+    "failed": "Couldn't create the clean image."
   }
 }

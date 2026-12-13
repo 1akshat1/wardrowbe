@@ -8,12 +8,14 @@ from PIL import Image
 from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.config import get_settings
 from app.models.item import ClothingItem, ItemStatus
 from app.models.user import User
 from app.services.image_service import ImageService
 from app.workers.background_removal import remove_item_background_job
 from app.workers.image_worker import ImageWorkerSettings
 from app.workers.queues import IMAGE_QUEUE, TAGGING_QUEUE, queue_for_kind
+from app.workers.render import render_item_job
 from app.workers.rotation import rotate_item_image_job
 from app.workers.worker import WorkerSettings
 
@@ -81,10 +83,14 @@ class TestWorkerSplit:
         assert ImageWorkerSettings.queue_name == IMAGE_QUEUE
 
     def test_image_worker_carries_both_image_jobs(self):
-        assert set(ImageWorkerSettings.functions) == {
-            rotate_item_image_job,
-            remove_item_background_job,
-        }
+        coroutines = {getattr(f, "coroutine", f) for f in ImageWorkerSettings.functions}
+        assert coroutines == {rotate_item_image_job, remove_item_background_job, render_item_job}
+
+    def test_render_job_gets_more_time_than_image_ops(self):
+        (render,) = [
+            f for f in ImageWorkerSettings.functions if getattr(f, "name", "") == "render_item_job"
+        ]
+        assert render.timeout_s > get_settings().render_timeout
 
     def test_tagging_worker_no_longer_runs_image_jobs(self):
         # Leaving these on arq:tagging is the starvation this split exists to

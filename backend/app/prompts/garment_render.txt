@@ -1,0 +1,8 @@
+Create a clean e-commerce product photo of exactly the garment in the attached photo.
+
+- Laid perfectly flat, front view, centered, the entire garment visible (both sleeves, hem, waistband or cuffs as applicable).
+- Plain pure white background, soft even lighting, no wrinkles, no person, no hanger, no props, no shadows beyond a faint natural one.
+- Preserve the exact colour, fabric texture, neckline, closures, sleeve and leg length, and proportions.
+- Reproduce any print, graphic, logo or text faithfully in the same position and at the same scale relative to the garment.
+- If part of the garment is cut off or hidden in the photo, continue it in the plainest plausible way. Do not invent extra graphics, pockets, text or logos.
+- If the photo shows several garments, render only the most prominent one.

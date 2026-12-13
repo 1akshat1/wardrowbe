@@ -68,6 +68,7 @@ import { toast } from 'sonner';
 import { SplitPhotoDialog } from '@/components/split-photo-dialog';
 import { ApiError } from '@/lib/api';
 import { useDescribeError } from '@/lib/errors';
+import { ItemRenderPanel } from '@/components/item-render-panel';
 import { usePreferences, useSetItemExcluded } from '@/lib/hooks/use-preferences';
 import { invalidatePrimaryImageQueries } from '@/lib/hooks/cache-invalidation';
 import { useUpdateItem, useDeleteItem, useReanalyzeItem, useRotateImage, useRemoveBackground, useRestoreOriginal, useReplaceItemImage, useLogWear, useLogWash, useWashHistory, useItemWearStats, useItemWearHistory, useAddItemImage, useDeleteItemImage, useSetPrimaryImage, tagProcessingLabel } from '@/lib/hooks/use-items';
@@ -688,6 +689,11 @@ export function ItemDetailDialog({ item, open, onOpenChange }: ItemDetailDialogP
                     </>
                   );
                 })()}
+                {activeImageIndex === 0 && item.show_render && item.render_status === 'ready' && (
+                  <span className="absolute left-2 top-2 rounded bg-black/60 px-1.5 py-0.5 text-[11px] font-medium text-white">
+                    {tw('render.aiRender')}
+                  </span>
+                )}
                 {isAnalyzing && (
                   <div className="absolute inset-0 bg-black/60 flex flex-col items-center justify-center gap-2">
                     <Loader2 className="h-8 w-8 text-white animate-spin" />
@@ -771,6 +777,7 @@ export function ItemDetailDialog({ item, open, onOpenChange }: ItemDetailDialogP
                   )}
                 </div>
               )}
+              <ItemRenderPanel item={item} />
             </div>
 
             {/* Details */}
