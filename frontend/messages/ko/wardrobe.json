@@ -396,5 +396,19 @@
     "daysAgo": "{days}일 전 착용",
     "today": "오늘 착용",
     "yesterday": "어제 착용"
+  },
+  "render": {
+    "create": "깔끔한 이미지 만들기",
+    "createHint": "AI가 흰 배경에 펼친 모습으로 다시 그려요. 사진은 그대로예요.",
+    "retry": "다시 시도",
+    "creating": "깔끔한 이미지 만드는 중…",
+    "creatingHint": "1분 정도 걸려요. 닫아도 돼요.",
+    "photo": "사진",
+    "aiRender": "AI 이미지",
+    "show": "보기",
+    "inventedHint": "가려진 부분은 AI가 추측해요.",
+    "redo": "새로 만들기",
+    "remove": "깔끔한 이미지 삭제",
+    "failed": "깔끔한 이미지를 만들지 못했어요."
   }
 }

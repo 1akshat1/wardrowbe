@@ -123,6 +123,12 @@ class ItemResponse(ItemBase):
     thumbnail_path: str | None = None
     medium_path: str | None = None
     original_image_path: str | None = None
+    render_path: str | None = None
+    render_medium_path: str | None = None
+    render_thumbnail_path: str | None = None
+    render_status: str | None = None
+    render_error: str | None = None
+    show_render: bool = False
     tags: dict = Field(default_factory=dict)
     colors: list[str] = Field(default_factory=list)
     primary_color: str | None = None
@@ -160,20 +166,42 @@ class ItemResponse(ItemBase):
     created_at: datetime
     updated_at: datetime
 
+    @property
+    def _showing_render(self) -> bool:
+        return self.show_render and self.render_status == "ready" and bool(self.render_path)
+
+    # image/thumbnail/medium URLs are what the app displays, so they follow show_render.
+    # photo_* always point at the real photo; render_* at the AI render.
     @computed_field
     @property
     def image_url(self) -> str:
-        return sign_image_url(self.image_path)
+        return sign_image_url(self.render_path if self._showing_render else self.image_path)
 
     @computed_field
     @property
     def thumbnail_url(self) -> str | None:
+        if self._showing_render:
+            return sign_optional(self.render_thumbnail_path, fallback=self.render_path)
         return sign_optional(self.thumbnail_path)
 
     @computed_field
     @property
     def medium_url(self) -> str | None:
+        if self._showing_render:
+            return sign_optional(self.render_medium_path, fallback=self.render_path)
         return sign_optional(self.medium_path)
+
+    @computed_field
+    @property
+    def photo_medium_url(self) -> str | None:
+        return sign_optional(self.medium_path, fallback=self.image_path)
+
+    @computed_field
+    @property
+    def render_medium_url(self) -> str | None:
+        if self.render_status != "ready":
+            return None
+        return sign_optional(self.render_medium_path, fallback=self.render_path)
 
     @computed_field
     @property

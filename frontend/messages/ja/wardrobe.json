@@ -396,5 +396,19 @@
     "daysAgo": "{days}日前に着用",
     "today": "今日着用",
     "yesterday": "昨日着用"
+  },
+  "render": {
+    "create": "きれいな画像を作成",
+    "createHint": "AIが白背景の平置きで描き直します。写真はそのまま残ります。",
+    "retry": "もう一度試す",
+    "creating": "きれいな画像を作成中…",
+    "creatingHint": "1分ほどかかります。閉じても大丈夫です。",
+    "photo": "写真",
+    "aiRender": "AI画像",
+    "show": "表示",
+    "inventedHint": "見えない部分はAIの推測です。",
+    "redo": "作り直す",
+    "remove": "きれいな画像を削除",
+    "failed": "きれいな画像を作成できませんでした。"
   }
 }
