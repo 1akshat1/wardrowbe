@@ -3,6 +3,7 @@ from datetime import UTC, datetime, timedelta
 
 from arq import cron
 from arq.jobs import Job, JobStatus
+from arq.worker import func
 from sqlalchemy import and_, or_, select, update
 
 from app.config import get_settings
@@ -17,6 +18,7 @@ from app.workers.notifications import (
     retry_failed_notifications,
     update_learning_profiles,
 )
+from app.workers.product_lookup import product_lookup_job
 from app.workers.queues import (
     IMAGE_PROCESSING_KINDS,
     TAGGING_QUEUE,
@@ -135,6 +137,9 @@ class WorkerSettings:
         process_scheduled_notification,
         check_wash_reminders,
         update_learning_profiles,
+        # Web lookups wait on the claude bridge (shared with tagging) for a few minutes;
+        # a failed one records its error for the UI and is not retried.
+        func(product_lookup_job, timeout=get_settings().lookup_timeout + 60, max_tries=1),
     ]
 
     cron_jobs = [

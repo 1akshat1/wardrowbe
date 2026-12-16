@@ -45,6 +45,7 @@ export function ItemRenderPanel({ item }: { item: Item }) {
 
   if (status === 'ready') {
     const showing = !!item.show_render;
+    const official = item.render_source === 'official';
     const choose = (show: boolean) => {
       if (show !== showing) display.mutate({ id: item.id, show }, { onError: fail });
     };
@@ -62,12 +63,14 @@ export function ItemRenderPanel({ item }: { item: Item }) {
                 show === showing ? 'bg-background shadow-sm' : 'text-muted-foreground'
               }`}
             >
-              {show ? t('aiRender') : t('photo')}
+              {show ? (official ? t('official') : t('aiRender')) : t('photo')}
             </button>
           ))}
         </div>
         <div className="flex items-center justify-between gap-2">
-          <p className="min-w-0 text-xs text-muted-foreground">{t('inventedHint')}</p>
+          <p className="min-w-0 text-xs text-muted-foreground">
+            {official ? t('officialHint') : t('inventedHint')}
+          </p>
           <div className="flex shrink-0 gap-1">
             {enabled && (
               <Button variant="ghost" size="icon" onClick={start} disabled={busy} title={t('redo')} aria-label={t('redo')}>

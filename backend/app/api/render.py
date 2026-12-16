@@ -34,6 +34,7 @@ _RENDER_ATTRS = [
     "render_error",
     "render_job_id",
     "show_render",
+    "render_source",
     "updated_at",
 ]
 
@@ -196,6 +197,7 @@ async def delete_render(item_id: UUID, db: DbSession, current_user: CurrentUser)
     item.render_status = None
     item.render_error = None
     item.render_job_id = None
+    item.render_source = None
     item.show_render = False
     await db.commit()
     ImageService().delete_images(paths)

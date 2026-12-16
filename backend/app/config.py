@@ -184,6 +184,18 @@ class Settings(BaseSettings):
     def render_enabled(self) -> bool:
         return bool(self.codex_bridge_url)
 
+    # "Find online" AI lookups via contrib/claude-bridge's /v1/lookup route (web tools only).
+    # Disabled when unset; the token falls back to ai_api_key (same bridge as tagging).
+    lookup_bridge_url: str | None = Field(default=None)
+    lookup_bridge_token: str | None = Field(default=None)
+    lookup_timeout: int = Field(default=300, ge=30)
+    # Country whose store pages the AI search prefers when a brand has regional sites.
+    lookup_region: str = Field(default="United States", max_length=60)
+
+    @property
+    def product_ai_enabled(self) -> bool:
+        return bool(self.lookup_bridge_url)
+
     @property
     def effective_ai_vision_enabled(self) -> bool:
         """Whether internal vision (auto-tagging) is active.

@@ -338,7 +338,8 @@
       "wearsSinceWash": "Utilizzi dal lavaggio: {current}/{max}",
       "wornCount": "{count, plural, one {Indossato # volta} other {Indossato # volte}}"
     },
-    "washInterval": "Intervallo lavaggio"
+    "washInterval": "Intervallo lavaggio",
+    "productPage": "Pagina prodotto"
   },
   "lightbox": {
     "openInWardrobe": "Apri nel guardaroba"
@@ -417,6 +418,49 @@
     "inventedHint": "Le parti nascoste sono ipotizzate dall'IA.",
     "redo": "Creane una nuova",
     "remove": "Rimuovi immagine pulita",
-    "failed": "Impossibile creare l'immagine pulita."
+    "failed": "Impossibile creare l'immagine pulita.",
+    "official": "Foto ufficiale",
+    "officialHint": "Foto dalla pagina prodotto."
+  },
+  "findOnline": {
+    "title": "Trova online",
+    "hint": "Cerca la pagina prodotto, i dettagli e le foto ufficiali.",
+    "close": "Chiudi",
+    "lens": "Cerca con Google Lens",
+    "lensHint": "Condividi la foto con l'app Google, poi copia il link del prodotto trovato.",
+    "guess": "Indovina con l'IA",
+    "guessHint": "Cerca sul web da marca, nome e tag.",
+    "searching": "Ricerca sul web…",
+    "searchingHint": "Ci vogliono un paio di minuti. Puoi chiudere.",
+    "candidatesTitle": "Possibili corrispondenze",
+    "noCandidates": "Nessuna corrispondenza probabile. Prova Google Lens.",
+    "pasteLabel": "Link del prodotto",
+    "paste": "Incolla link",
+    "lookUp": "Cerca",
+    "noLinkInClipboard": "Nessun link negli appunti.",
+    "blocked": "Questo sito non ha condiviso i dettagli del prodotto con l'app.",
+    "readWithAI": "Leggi con l'IA",
+    "readingAI": "L'IA sta leggendo la pagina…",
+    "back": "Indietro",
+    "fields": {
+      "name": "Nome",
+      "brand": "Marca",
+      "price": "Prezzo",
+      "material": "Materiale (aggiunto alle note)",
+      "link": "Link del prodotto"
+    },
+    "current": "Ora: {value}",
+    "photosHint": "Tocca le foto per aggiungerle (fino a {count}).",
+    "photosDisplayOnly": "Spazi foto pieni; puoi comunque scegliere una foto di copertina.",
+    "addPhoto": "Aggiungi foto",
+    "useAsDisplay": "Usa come foto di copertina",
+    "displayHint": "★ rende una foto quella mostrata nelle schede. La tua foto resta.",
+    "displayBusy": "È in corso un'immagine pulita; attendi per scegliere la foto di copertina.",
+    "photoLimit": "Puoi aggiungere {count, plural, one {ancora # foto} other {ancora # foto}}.",
+    "apply": "Salva nel capo",
+    "applied": "Salvato nel capo.",
+    "photosFailed": "{count, plural, one {# foto non è stata salvata} other {# foto non sono state salvate}}.",
+    "failed": "Ricerca non riuscita.",
+    "missing": "Alcuni dettagli (marca, prezzo, materiale) non erano nella pagina."
   }
 }

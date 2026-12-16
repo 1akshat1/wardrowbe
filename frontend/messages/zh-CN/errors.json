@@ -148,5 +148,7 @@
   "pageLoad": {
     "description": "加载此内容时出错，这可能是暂时性问题。",
     "title": "加载此页面失败"
-  }
+  },
+  "LOOKUP_DISABLED": "此服务器未设置 AI 查找。",
+  "UNSAFE_URL": "无法打开该链接。请使用公开的 http 或 https 商品页面。"
 }

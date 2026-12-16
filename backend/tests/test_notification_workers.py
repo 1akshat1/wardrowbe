@@ -1140,15 +1140,21 @@ class TestRetryFailedNotifications:
 # ── Worker registry ──
 
 
+def _registered_name(f) -> str:
+    # arq.worker.func() wraps a coroutine in a Function that carries .name, not __name__.
+    return getattr(f, "name", None) or f.__name__
+
+
 class TestWorkerFunctionRegistry:
     def test_process_scheduled_notification_is_registered(self):
-        func_names = [f.__name__ for f in WorkerSettings.functions]
+        func_names = [_registered_name(f) for f in WorkerSettings.functions]
         assert "process_scheduled_notification" in func_names
 
     def test_registry_is_exactly_the_enqueued_and_cron_functions(self):
-        func_names = {f.__name__ for f in WorkerSettings.functions}
+        func_names = {_registered_name(f) for f in WorkerSettings.functions}
         expected = {
             "tag_item_image",
+            "product_lookup_job",
             "process_scheduled_notification",
             "retry_failed_notifications",
             "check_scheduled_notifications",

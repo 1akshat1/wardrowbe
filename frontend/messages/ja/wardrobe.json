@@ -338,7 +338,8 @@
       "wearsSinceWash": "洗濯後の着用：{current}/{max}",
       "wornCount": "{count, plural, one {# 回着用} other {# 回着用}}"
     },
-    "washInterval": "洗濯間隔"
+    "washInterval": "洗濯間隔",
+    "productPage": "商品ページ"
   },
   "lightbox": {
     "openInWardrobe": "ワードローブで開く"
@@ -417,6 +418,49 @@
     "inventedHint": "見えない部分はAIの推測です。",
     "redo": "作り直す",
     "remove": "きれいな画像を削除",
-    "failed": "きれいな画像を作成できませんでした。"
+    "failed": "きれいな画像を作成できませんでした。",
+    "official": "公式写真",
+    "officialHint": "商品ページの写真です。"
+  },
+  "findOnline": {
+    "title": "オンラインで探す",
+    "hint": "商品ページ、詳細、公式写真を探します。",
+    "close": "閉じる",
+    "lens": "Google レンズで検索",
+    "lensHint": "写真を Google アプリに共有し、見つかった商品リンクをコピーしてください。",
+    "guess": "AI で推測",
+    "guessHint": "ブランド、名前、タグからウェブを検索します。",
+    "searching": "ウェブを検索中…",
+    "searchingHint": "1〜2分かかります。閉じても大丈夫です。",
+    "candidatesTitle": "候補",
+    "noCandidates": "候補が見つかりませんでした。Google レンズを試してください。",
+    "pasteLabel": "商品リンク",
+    "paste": "リンクを貼り付け",
+    "lookUp": "調べる",
+    "noLinkInClipboard": "クリップボードにリンクがありません。",
+    "blocked": "このサイトは商品の詳細をアプリに提供しませんでした。",
+    "readWithAI": "AI で読み取る",
+    "readingAI": "AI がページを読んでいます…",
+    "back": "戻る",
+    "fields": {
+      "name": "名前",
+      "brand": "ブランド",
+      "price": "価格",
+      "material": "素材(メモに追加)",
+      "link": "商品リンク"
+    },
+    "current": "現在: {value}",
+    "photosHint": "写真をタップして追加(最大 {count} 枚)。",
+    "photosDisplayOnly": "写真枠がいっぱいです。表示用の写真は選べます。",
+    "addPhoto": "写真を追加",
+    "useAsDisplay": "表示用の写真にする",
+    "displayHint": "★ を付けた写真がカードに表示されます。自分の写真は残ります。",
+    "displayBusy": "クリーン画像を作成中です。終わってから表示用の写真を選んでください。",
+    "photoLimit": "あと {count} 枚追加できます。",
+    "apply": "アイテムに保存",
+    "applied": "アイテムに保存しました。",
+    "photosFailed": "{count} 枚の写真を保存できませんでした。",
+    "failed": "調べられませんでした。",
+    "missing": "ページに一部の詳細(ブランド、価格、素材)がありませんでした。"
   }
 }

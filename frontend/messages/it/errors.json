@@ -148,5 +148,7 @@
   "pageLoad": {
     "description": "Si è verificato un errore durante il caricamento di questo contenuto. Potrebbe essere un problema temporaneo.",
     "title": "Caricamento della pagina fallito"
-  }
+  },
+  "LOOKUP_DISABLED": "La ricerca IA non è configurata su questo server.",
+  "UNSAFE_URL": "Questo link non può essere aperto. Usa una pagina prodotto pubblica http o https."
 }

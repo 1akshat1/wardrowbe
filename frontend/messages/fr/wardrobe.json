@@ -338,7 +338,8 @@
       "wearsSinceWash": "Ports depuis le lavage : {current}/{max}",
       "wornCount": "{count, plural, one {Porté # fois} other {Porté # fois}}"
     },
-    "washInterval": "Intervalle de lavage"
+    "washInterval": "Intervalle de lavage",
+    "productPage": "Page produit"
   },
   "lightbox": {
     "openInWardrobe": "Ouvrir dans la garde-robe"
@@ -417,6 +418,49 @@
     "inventedHint": "Les parties cachées sont devinées par l'IA.",
     "redo": "En créer une nouvelle",
     "remove": "Supprimer l'image nette",
-    "failed": "Impossible de créer l'image nette."
+    "failed": "Impossible de créer l'image nette.",
+    "official": "Photo officielle",
+    "officialHint": "Photo de la page produit."
+  },
+  "findOnline": {
+    "title": "Trouver en ligne",
+    "hint": "Cherchez la page produit, les détails et les photos officielles.",
+    "close": "Fermer",
+    "lens": "Chercher avec Google Lens",
+    "lensHint": "Partagez la photo avec l'app Google, puis copiez le lien du produit trouvé.",
+    "guess": "Deviner avec l'IA",
+    "guessHint": "Cherche sur le web à partir de la marque, du nom et des tags.",
+    "searching": "Recherche sur le web…",
+    "searchingHint": "Prend une à deux minutes. Vous pouvez fermer.",
+    "candidatesTitle": "Correspondances possibles",
+    "noCandidates": "Aucune correspondance probable. Essayez Google Lens.",
+    "pasteLabel": "Lien du produit",
+    "paste": "Coller le lien",
+    "lookUp": "Chercher",
+    "noLinkInClipboard": "Aucun lien dans le presse-papiers.",
+    "blocked": "Ce site n'a pas partagé les détails du produit avec l'app.",
+    "readWithAI": "Lire avec l'IA",
+    "readingAI": "L'IA lit la page…",
+    "back": "Retour",
+    "fields": {
+      "name": "Nom",
+      "brand": "Marque",
+      "price": "Prix",
+      "material": "Matière (ajoutée aux notes)",
+      "link": "Lien du produit"
+    },
+    "current": "Actuel : {value}",
+    "photosHint": "Touchez des photos pour les ajouter (jusqu'à {count}).",
+    "photosDisplayOnly": "Plus de place pour des photos ; vous pouvez quand même choisir une photo d'affichage.",
+    "addPhoto": "Ajouter la photo",
+    "useAsDisplay": "Utiliser comme photo d'affichage",
+    "displayHint": "★ fait de la photo celle des cartes. Votre photo reste.",
+    "displayBusy": "Une image nette est en cours ; attendez pour choisir une photo d'affichage.",
+    "photoLimit": "Vous pouvez ajouter {count, plural, one {# photo de plus} other {# photos de plus}}.",
+    "apply": "Enregistrer sur l'article",
+    "applied": "Enregistré sur l'article.",
+    "photosFailed": "{count, plural, one {# photo n'a pas pu} other {# photos n'ont pas pu}} être enregistrée(s).",
+    "failed": "Recherche impossible.",
+    "missing": "Certains détails (marque, prix, matière) n'étaient pas sur la page."
   }
 }

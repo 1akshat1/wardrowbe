@@ -75,6 +75,8 @@ class ClothingItem(Base):
     render_error: Mapped[str | None] = mapped_column(String(500))
     render_job_id: Mapped[str | None] = mapped_column(String(64))
     show_render: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    # "ai" (Codex render) or "official" (a photo from the product page); NULL means "ai".
+    render_source: Mapped[str | None] = mapped_column(String(16))
 
     @property
     def showing_render(self) -> bool:
@@ -163,6 +165,8 @@ class ClothingItem(Base):
     # User metadata
     name: Mapped[str | None] = mapped_column(String(100))
     brand: Mapped[str | None] = mapped_column(String(100))
+    # The item's product page, saved from "Find online".
+    product_url: Mapped[str | None] = mapped_column(String(1000))
     purchase_date: Mapped[date | None] = mapped_column(Date)
     purchase_price: Mapped[Decimal | None] = mapped_column(Numeric(10, 2))
     notes: Mapped[str | None] = mapped_column(Text)
