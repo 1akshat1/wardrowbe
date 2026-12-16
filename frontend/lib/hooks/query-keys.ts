@@ -34,6 +34,7 @@ export const queryKeys = {
   item: (itemId: string) => [...ITEM, itemId] as const,
   // Kept outside ITEM so invalidating item queries never refetches a render poll.
   renderPoll: (itemId: string) => ['render-poll', itemId] as const,
+  productLookup: (itemId: string) => ['product-lookup', itemId] as const,
   everyItem: ITEM,
   itemTypes: ['item-types'] as const,
   colorDistribution: ['color-distribution'] as const,

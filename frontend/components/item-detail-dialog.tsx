@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import {
+  ExternalLink,
   Heart,
   Pencil,
   Trash2,
@@ -68,6 +69,7 @@ import { toast } from 'sonner';
 import { SplitPhotoDialog } from '@/components/split-photo-dialog';
 import { ApiError } from '@/lib/api';
 import { useDescribeError } from '@/lib/errors';
+import { ItemFindOnline } from '@/components/item-find-online';
 import { ItemRenderPanel } from '@/components/item-render-panel';
 import { usePreferences, useSetItemExcluded } from '@/lib/hooks/use-preferences';
 import { invalidatePrimaryImageQueries } from '@/lib/hooks/cache-invalidation';
@@ -691,7 +693,7 @@ export function ItemDetailDialog({ item, open, onOpenChange }: ItemDetailDialogP
                 })()}
                 {activeImageIndex === 0 && item.show_render && item.render_status === 'ready' && (
                   <span className="absolute left-2 top-2 rounded bg-black/60 px-1.5 py-0.5 text-[11px] font-medium text-white">
-                    {tw('render.aiRender')}
+                    {item.render_source === 'official' ? tw('render.official') : tw('render.aiRender')}
                   </span>
                 )}
                 {isAnalyzing && (
@@ -778,6 +780,7 @@ export function ItemDetailDialog({ item, open, onOpenChange }: ItemDetailDialogP
                 </div>
               )}
               <ItemRenderPanel item={item} />
+              {!isEditing && <ItemFindOnline key={item.id} item={item} />}
             </div>
 
             {/* Details */}
@@ -942,6 +945,18 @@ export function ItemDetailDialog({ item, open, onOpenChange }: ItemDetailDialogP
                         <Tag className="h-4 w-4 text-muted-foreground" />
                         <span>{item.brand}</span>
                       </div>
+                    )}
+                    {item.product_url && (
+                      <a
+                        href={item.product_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 text-sm text-primary hover:underline"
+                        data-testid="item-product-link"
+                      >
+                        <ExternalLink className="h-4 w-4" />
+                        <span>{t('productPage')}</span>
+                      </a>
                     )}
                     {colorInfo && (
                       <div className="flex items-center gap-2 text-sm">

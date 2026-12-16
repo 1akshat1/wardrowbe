@@ -61,6 +61,7 @@ class ItemUpdate(BaseModel):
     purchase_date: date | None = None
     purchase_price: Decimal | None = Field(None, ge=0)
     favorite: bool | None = None
+    product_url: str | None = Field(None, max_length=1000)
     tags: ItemTags | None = None
     colors: ColorList | None = None
     primary_color: ColorName | None = None
@@ -129,6 +130,8 @@ class ItemResponse(ItemBase):
     render_status: str | None = None
     render_error: str | None = None
     show_render: bool = False
+    render_source: str | None = None
+    product_url: str | None = None
     tags: dict = Field(default_factory=dict)
     colors: list[str] = Field(default_factory=list)
     primary_color: str | None = None

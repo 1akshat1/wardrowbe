@@ -107,6 +107,37 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(cmd[cmd.index("--model") + 1], "haiku")
 
 
+class LookupTests(unittest.TestCase):
+    def test_lookup_command_has_web_tools_and_never_read(self):
+        cmd = bridge.build_lookup_command(bridge.Config())
+        tools = cmd[cmd.index("--tools") + 1].split(",")
+        self.assertEqual(sorted(tools), ["WebFetch", "WebSearch"])
+        self.assertEqual(cmd[cmd.index("--allowedTools") + 1], cmd[cmd.index("--tools") + 1])
+        self.assertNotIn("Read", " ".join(cmd))
+        self.assertEqual(cmd[cmd.index("--model") + 1], "sonnet")
+        self.assertNotIn("--dangerously-skip-permissions", cmd)
+
+    def test_chat_command_never_gets_web_tools(self):
+        cmd = bridge.build_command(bridge.Config(), bridge.PreparedRequest("haiku", "s", "p", []))
+        self.assertNotIn("Web", " ".join(cmd))
+
+    def test_lookup_runs_prompt_in_empty_dir_and_returns_result(self):
+        runner = FakeRunner(result='{"candidates":[]}')
+        b = bridge.Bridge(bridge.Config(), runner)
+        self.assertEqual(b.lookup({"prompt": "find it"}), {"result": '{"candidates":[]}'})
+        call = runner.calls[0]
+        self.assertEqual(call["prompt"], "find it")
+        self.assertEqual(call["files"], [])
+        self.assertFalse(call["cwd"].exists())
+
+    def test_lookup_rejects_images_and_other_fields(self):
+        b = bridge.Bridge(bridge.Config(), FakeRunner())
+        for body in ({"prompt": "x", "messages": []}, {"prompt": "x", "image": DATA_URL}, {"prompt": ""}, {}):
+            with self.assertRaises(bridge.BridgeError) as ctx:
+                b.lookup(body)
+            self.assertEqual(ctx.exception.status, 400)
+
+
 class BridgeTests(unittest.TestCase):
     def test_complete_returns_openai_shape_and_cleans_up(self):
         runner = FakeRunner(result='{"type":"shirt"}')
@@ -176,6 +207,13 @@ class HttpTests(unittest.TestCase):
         self.assertEqual(status, 200)
         status, _ = self.request(base + "/health")
         self.assertEqual(status, 200)
+
+    def test_lookup_route_requires_token(self):
+        base = self.start(bridge.Config(token="s3cret"), FakeRunner(result="{}"))
+        status, _ = self.request(base + "/v1/lookup", {"prompt": "find"})
+        self.assertEqual(status, 401)
+        status, resp = self.request(base + "/v1/lookup", {"prompt": "find"}, token="s3cret")
+        self.assertEqual((status, resp), (200, {"result": "{}"}))
 
     def test_bad_request_returns_openai_error(self):
         base = self.start(bridge.Config(), FakeRunner())

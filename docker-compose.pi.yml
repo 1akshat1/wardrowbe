@@ -22,6 +22,8 @@ services:
     environment:
       # Clean-image renders via contrib/codex-bridge on the host; unset disables the feature.
       CODEX_BRIDGE_URL: ${CODEX_BRIDGE_URL:-}
+      # "Find online" AI lookups via contrib/claude-bridge /v1/lookup; unset disables them.
+      LOOKUP_BRIDGE_URL: ${LOOKUP_BRIDGE_URL:-}
     deploy:
       resources:
         limits:
@@ -30,6 +32,7 @@ services:
     image: ghcr.io/1akshat1/wardrowbe:backend-${WARDROWBE_TAG:-latest}
     environment:
       AI_TAGGING_CONCURRENCY: "1"
+      LOOKUP_BRIDGE_URL: ${LOOKUP_BRIDGE_URL:-}
     deploy:
       resources:
         limits:

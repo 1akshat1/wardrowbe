@@ -110,6 +110,7 @@ async def _store_result(
             render_status=READY,
             render_error=None,
             render_job_id=None,
+            render_source="ai",
             show_render=True,
         )
     )

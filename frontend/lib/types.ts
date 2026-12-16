@@ -43,6 +43,9 @@ export interface Item {
   render_status?: 'pending' | 'ready' | 'failed' | null;
   render_error?: string | null;
   show_render?: boolean;
+  // "ai" (Codex) or "official" (a photo from the product page) for the image in the render slots.
+  render_source?: 'ai' | 'official' | null;
+  product_url?: string | null;
   photo_medium_url?: string | null;
   render_medium_url?: string | null;
   tags: ItemTags;

@@ -338,7 +338,8 @@
       "wearsSinceWash": "Getragen seit Wäsche: {current}/{max}",
       "wornCount": "{count, plural, one {# Mal getragen} other {# Mal getragen}}"
     },
-    "washInterval": "Waschintervall"
+    "washInterval": "Waschintervall",
+    "productPage": "Produktseite"
   },
   "lightbox": {
     "openInWardrobe": "Im Kleiderschrank öffnen"
@@ -417,6 +418,49 @@
     "inventedHint": "Verdeckte Teile errät die KI.",
     "redo": "Neu erstellen",
     "remove": "Sauberes Bild entfernen",
-    "failed": "Das saubere Bild konnte nicht erstellt werden."
+    "failed": "Das saubere Bild konnte nicht erstellt werden.",
+    "official": "Offizielles Foto",
+    "officialHint": "Foto von der Produktseite."
+  },
+  "findOnline": {
+    "title": "Online finden",
+    "hint": "Produktseite, Details und offizielle Fotos suchen.",
+    "close": "Schließen",
+    "lens": "Mit Google Lens suchen",
+    "lensHint": "Teile das Foto mit der Google-App und kopiere den gefundenen Produktlink.",
+    "guess": "Mit KI raten",
+    "guessHint": "Sucht im Web anhand von Marke, Name und Tags.",
+    "searching": "Suche im Web…",
+    "searchingHint": "Dauert ein bis zwei Minuten. Du kannst das schließen.",
+    "candidatesTitle": "Mögliche Treffer",
+    "noCandidates": "Keine passenden Treffer. Versuche Google Lens.",
+    "pasteLabel": "Produktlink",
+    "paste": "Link einfügen",
+    "lookUp": "Suchen",
+    "noLinkInClipboard": "Kein Link in der Zwischenablage.",
+    "blocked": "Diese Seite gibt der App keine Produktdetails.",
+    "readWithAI": "Mit KI lesen",
+    "readingAI": "Die KI liest die Seite…",
+    "back": "Zurück",
+    "fields": {
+      "name": "Name",
+      "brand": "Marke",
+      "price": "Preis",
+      "material": "Material (zu Notizen hinzugefügt)",
+      "link": "Produktlink"
+    },
+    "current": "Aktuell: {value}",
+    "photosHint": "Tippe auf Fotos, um sie hinzuzufügen (bis zu {count}).",
+    "photosDisplayOnly": "Alle Fotoplätze belegt; ein Anzeigefoto kannst du trotzdem wählen.",
+    "addPhoto": "Foto hinzufügen",
+    "useAsDisplay": "Als Anzeigefoto verwenden",
+    "displayHint": "★ macht ein Foto zum Kartenbild. Dein eigenes Foto bleibt.",
+    "displayBusy": "Ein sauberes Bild wird erstellt; warte, bevor du ein Anzeigefoto wählst.",
+    "photoLimit": "Du kannst noch {count, plural, one {# Foto} other {# Fotos}} hinzufügen.",
+    "apply": "Im Teil speichern",
+    "applied": "Im Teil gespeichert.",
+    "photosFailed": "{count, plural, one {# Foto konnte} other {# Fotos konnten}} nicht gespeichert werden.",
+    "failed": "Das konnte nicht nachgeschlagen werden.",
+    "missing": "Einige Details (Marke, Preis, Material) standen nicht auf der Seite."
   }
 }

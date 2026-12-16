@@ -338,7 +338,8 @@
       "wearsSinceWash": "Wears since wash: {current}/{max}",
       "wornCount": "{count, plural, one {Worn # time} other {Worn # times}}"
     },
-    "washInterval": "Wash Interval"
+    "washInterval": "Wash Interval",
+    "productPage": "Product page"
   },
   "lightbox": {
     "openInWardrobe": "Open in Wardrobe"
@@ -417,6 +418,49 @@
     "inventedHint": "Hidden parts are guessed by AI.",
     "redo": "Make a new one",
     "remove": "Remove clean image",
-    "failed": "Couldn't create the clean image."
+    "failed": "Couldn't create the clean image.",
+    "official": "Official photo",
+    "officialHint": "Photo from the product page."
+  },
+  "findOnline": {
+    "title": "Find online",
+    "hint": "Look up the product page, details and official photos.",
+    "close": "Close",
+    "lens": "Search with Google Lens",
+    "lensHint": "Share the photo to the Google app, then copy the product link it finds.",
+    "guess": "Guess with AI",
+    "guessHint": "Searches the web from the brand, name and tags.",
+    "searching": "Searching the web…",
+    "searchingHint": "Takes a minute or two. You can close this.",
+    "candidatesTitle": "Possible matches",
+    "noCandidates": "No likely matches found. Try Google Lens.",
+    "pasteLabel": "Product link",
+    "paste": "Paste link",
+    "lookUp": "Look up",
+    "noLinkInClipboard": "No link found in the clipboard.",
+    "blocked": "This site didn't share product details with the app.",
+    "readWithAI": "Read it with AI",
+    "readingAI": "AI is reading the page…",
+    "back": "Back",
+    "fields": {
+      "name": "Name",
+      "brand": "Brand",
+      "price": "Price",
+      "material": "Material (added to notes)",
+      "link": "Product link"
+    },
+    "current": "Now: {value}",
+    "photosHint": "Tap photos to add them (up to {count}).",
+    "photosDisplayOnly": "Photo slots are full; you can still pick a display photo.",
+    "addPhoto": "Add photo",
+    "useAsDisplay": "Use as display photo",
+    "displayHint": "★ makes a photo the one shown on cards. Your own photo stays.",
+    "displayBusy": "A clean image is being made; wait to choose a display photo.",
+    "photoLimit": "You can add {count, plural, one {# more photo} other {# more photos}}.",
+    "apply": "Save to item",
+    "applied": "Saved to the item.",
+    "photosFailed": "{count, plural, one {# photo} other {# photos}} couldn't be saved.",
+    "failed": "Couldn't look that up.",
+    "missing": "Some details (brand, price, material) weren't on the page."
   }
 }

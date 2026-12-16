@@ -338,7 +338,8 @@
       "wearsSinceWash": "세탁 후 착용: {current}/{max}",
       "wornCount": "{count, plural, other {#회 착용}}"
     },
-    "washInterval": "세탁 주기"
+    "washInterval": "세탁 주기",
+    "productPage": "상품 페이지"
   },
   "lightbox": {
     "openInWardrobe": "옷장에서 열기"
@@ -417,6 +418,49 @@
     "inventedHint": "가려진 부분은 AI가 추측해요.",
     "redo": "새로 만들기",
     "remove": "깔끔한 이미지 삭제",
-    "failed": "깔끔한 이미지를 만들지 못했어요."
+    "failed": "깔끔한 이미지를 만들지 못했어요.",
+    "official": "공식 사진",
+    "officialHint": "상품 페이지의 사진입니다."
+  },
+  "findOnline": {
+    "title": "온라인에서 찾기",
+    "hint": "상품 페이지, 상세 정보, 공식 사진을 찾습니다.",
+    "close": "닫기",
+    "lens": "Google 렌즈로 검색",
+    "lensHint": "사진을 Google 앱으로 공유한 뒤 찾은 상품 링크를 복사하세요.",
+    "guess": "AI로 추측",
+    "guessHint": "브랜드, 이름, 태그로 웹을 검색합니다.",
+    "searching": "웹 검색 중…",
+    "searchingHint": "1~2분 걸립니다. 닫아도 됩니다.",
+    "candidatesTitle": "가능한 일치 항목",
+    "noCandidates": "일치할 만한 항목이 없습니다. Google 렌즈를 사용해 보세요.",
+    "pasteLabel": "상품 링크",
+    "paste": "링크 붙여넣기",
+    "lookUp": "찾기",
+    "noLinkInClipboard": "클립보드에 링크가 없습니다.",
+    "blocked": "이 사이트는 앱에 상품 정보를 제공하지 않았습니다.",
+    "readWithAI": "AI로 읽기",
+    "readingAI": "AI가 페이지를 읽는 중…",
+    "back": "뒤로",
+    "fields": {
+      "name": "이름",
+      "brand": "브랜드",
+      "price": "가격",
+      "material": "소재 (메모에 추가)",
+      "link": "상품 링크"
+    },
+    "current": "현재: {value}",
+    "photosHint": "사진을 탭해 추가하세요 (최대 {count}장).",
+    "photosDisplayOnly": "사진 칸이 가득 찼습니다. 대표 사진은 고를 수 있습니다.",
+    "addPhoto": "사진 추가",
+    "useAsDisplay": "대표 사진으로 사용",
+    "displayHint": "★ 표시한 사진이 카드에 보입니다. 내 사진은 그대로 남습니다.",
+    "displayBusy": "깔끔한 이미지를 만드는 중입니다. 끝난 뒤 대표 사진을 고르세요.",
+    "photoLimit": "{count}장 더 추가할 수 있습니다.",
+    "apply": "아이템에 저장",
+    "applied": "아이템에 저장했습니다.",
+    "photosFailed": "사진 {count}장을 저장하지 못했습니다.",
+    "failed": "찾지 못했습니다.",
+    "missing": "페이지에 일부 정보(브랜드, 가격, 소재)가 없었습니다."
   }
 }

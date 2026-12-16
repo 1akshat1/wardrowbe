@@ -338,7 +338,8 @@
       "wearsSinceWash": "洗滌後穿著次數：{current}/{max}",
       "wornCount": "{count, plural, one {已穿著 # 次} other {已穿著 # 次}}"
     },
-    "washInterval": "洗滌間隔"
+    "washInterval": "洗滌間隔",
+    "productPage": "商品頁面"
   },
   "lightbox": {
     "openInWardrobe": "在衣櫥中開啟"
@@ -417,6 +418,49 @@
     "inventedHint": "被遮住的部分由 AI 推測。",
     "redo": "重新產生",
     "remove": "刪除乾淨圖片",
-    "failed": "無法產生乾淨圖片。"
+    "failed": "無法產生乾淨圖片。",
+    "official": "官方照片",
+    "officialHint": "來自商品頁面的照片。"
+  },
+  "findOnline": {
+    "title": "線上尋找",
+    "hint": "尋找商品頁面、詳細資訊和官方照片。",
+    "close": "關閉",
+    "lens": "用 Google 智慧鏡頭搜尋",
+    "lensHint": "把照片分享到 Google 應用程式,然後複製找到的商品連結。",
+    "guess": "用 AI 猜測",
+    "guessHint": "依品牌、名稱和標籤在網路上搜尋。",
+    "searching": "正在網路上搜尋…",
+    "searchingHint": "需要一兩分鐘。可以先關閉。",
+    "candidatesTitle": "可能的相符項目",
+    "noCandidates": "找不到可能的相符項目。試試 Google 智慧鏡頭。",
+    "pasteLabel": "商品連結",
+    "paste": "貼上連結",
+    "lookUp": "尋找",
+    "noLinkInClipboard": "剪貼簿中沒有連結。",
+    "blocked": "這個網站沒有提供商品資訊給應用程式。",
+    "readWithAI": "用 AI 讀取",
+    "readingAI": "AI 正在讀取頁面…",
+    "back": "返回",
+    "fields": {
+      "name": "名稱",
+      "brand": "品牌",
+      "price": "價格",
+      "material": "材質(加入備註)",
+      "link": "商品連結"
+    },
+    "current": "目前:{value}",
+    "photosHint": "點選照片以加入(最多 {count} 張)。",
+    "photosDisplayOnly": "照片欄位已滿;仍可選擇展示照片。",
+    "addPhoto": "加入照片",
+    "useAsDisplay": "設為展示照片",
+    "displayHint": "★ 標記的照片會顯示在卡片上。你自己的照片會保留。",
+    "displayBusy": "正在產生乾淨圖片;完成後再選擇展示照片。",
+    "photoLimit": "還可以加入 {count} 張照片。",
+    "apply": "儲存到單品",
+    "applied": "已儲存到單品。",
+    "photosFailed": "{count} 張照片無法儲存。",
+    "failed": "無法尋找。",
+    "missing": "頁面上缺少部分詳細資訊(品牌、價格、材質)。"
   }
 }
