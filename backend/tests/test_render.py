@@ -361,3 +361,38 @@ def test_response_shows_photo_unless_render_ready_and_chosen():
     ready = ItemResponse.model_validate({**base, "render_status": "ready", "show_render": True})
     assert "r_t.jpg" in ready.thumbnail_url and "r.jpg" in ready.image_url
     assert "p_m.jpg" in ready.photo_medium_url
+
+
+def test_outfit_and_pairing_cards_follow_the_render_choice():
+    from types import SimpleNamespace
+
+    from app.api.outfits import outfit_to_response
+
+    item = ClothingItem(
+        type="t-shirt",
+        image_path="u/photo.jpg",
+        thumbnail_path="u/photo_thumb.jpg",
+        render_path="u/render.png",
+        render_thumbnail_path="u/render_thumb.png",
+        render_status="ready",
+        show_render=True,
+    )
+    item.id = uuid4()
+    assert item.display_thumbnail_path == "u/render_thumb.png"
+    assert item.display_image_path == "u/render.png"
+
+    outfit = MagicMock(
+        items=[SimpleNamespace(item=item, position=0, layer_type=None)],
+        feedback=None,
+        source_item=None,
+        family_ratings=[],
+    )
+    with patch("app.api.outfits.OutfitResponse") as response:
+        outfit_to_response(outfit)  # type: ignore[arg-type]
+    card = response.call_args.kwargs["items"][0]
+    assert card.thumbnail_path == "u/render_thumb.png"
+    assert card.image_path == "u/render.png"
+
+    item.show_render = False
+    assert item.display_thumbnail_path == "u/photo_thumb.jpg"
+    assert item.display_image_path == "u/photo.jpg"

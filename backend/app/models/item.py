@@ -75,6 +75,22 @@ class ClothingItem(Base):
     render_error: Mapped[str | None] = mapped_column(String(500))
     render_job_id: Mapped[str | None] = mapped_column(String(64))
     show_render: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+
+    @property
+    def showing_render(self) -> bool:
+        return bool(self.show_render and self.render_status == "ready" and self.render_path)
+
+    @property
+    def display_image_path(self) -> str | None:
+        """What to show for the item: the AI render when chosen, else the real photo."""
+        return self.render_path if self.showing_render else self.image_path
+
+    @property
+    def display_thumbnail_path(self) -> str | None:
+        if self.showing_render:
+            return self.render_thumbnail_path or self.render_path
+        return self.thumbnail_path
+
     # Client-generated idempotency key for the durable bulk-upload queue (frontend
     # IndexedDB record id). Unique per user when set, enforced by a partial index
     # (migration b1c2d3e4f5a6) so a retried/duplicated upload of the same queued

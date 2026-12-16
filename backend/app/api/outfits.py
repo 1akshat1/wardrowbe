@@ -333,7 +333,7 @@ async def fetch_wore_instead_items_map(
                         id=item.id,
                         type=item.type,
                         name=item.name,
-                        thumbnail_path=item.thumbnail_path,
+                        thumbnail_path=item.display_thumbnail_path,
                     )
                 )
         if wore_items:
@@ -358,8 +358,8 @@ def outfit_to_response(
                 name=item.name,
                 primary_color=item.primary_color,
                 colors=item.colors or [],
-                image_path=item.image_path,
-                thumbnail_path=item.thumbnail_path,
+                image_path=item.display_image_path,
+                thumbnail_path=item.display_thumbnail_path,
                 layer_type=outfit_item.layer_type,
                 position=outfit_item.position,
             )

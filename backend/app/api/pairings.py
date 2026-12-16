@@ -142,8 +142,8 @@ def pairing_to_response(outfit: Outfit) -> PairingResponse:
                 name=item.name,
                 primary_color=item.primary_color,
                 colors=item.colors or [],
-                image_path=item.image_path,
-                thumbnail_path=item.thumbnail_path,
+                image_path=item.display_image_path,
+                thumbnail_path=item.display_thumbnail_path,
                 layer_type=outfit_item.layer_type,
                 position=outfit_item.position,
             )
@@ -158,8 +158,8 @@ def pairing_to_response(outfit: Outfit) -> PairingResponse:
             subtype=outfit.source_item.subtype,
             name=outfit.source_item.name,
             primary_color=outfit.source_item.primary_color,
-            image_path=outfit.source_item.image_path,
-            thumbnail_path=outfit.source_item.thumbnail_path,
+            image_path=outfit.source_item.display_image_path,
+            thumbnail_path=outfit.source_item.display_thumbnail_path,
         )
 
     # Build feedback summary

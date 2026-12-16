@@ -332,7 +332,7 @@ async def get_item_pair_suggestions(
                 "type": item.type,
                 "name": item.name,
                 "primary_color": item.primary_color,
-                "thumbnail_path": item.thumbnail_path,
+                "thumbnail_path": item.display_thumbnail_path,
             },
             "compatibility_score": score,
         }
