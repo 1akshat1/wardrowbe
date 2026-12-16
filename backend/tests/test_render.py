@@ -15,7 +15,12 @@ from app.models.item import ClothingItem, ItemStatus
 from app.schemas.item import ItemResponse
 from app.services import render_service
 from app.services.image_service import ImageService
-from app.services.render_service import RenderError, request_render, run_render
+from app.services.render_service import (
+    RenderError,
+    RenderQuotaError,
+    request_render,
+    run_render,
+)
 
 
 def _image(fmt="JPEG", size=(400, 600), color=(20, 20, 20)) -> bytes:
@@ -100,7 +105,89 @@ class TestQueue:
         assert (row.render_status, row.render_error, row.render_job_id) == ("failed", "old", None)
 
 
+class TestBulkQueue:
+    @pytest.mark.asyncio
+    async def test_queues_only_items_without_a_render(
+        self, client: AsyncClient, db_session, test_user, auth_headers, render_on, fake_queue
+    ):
+        fresh = await _make_item(db_session, test_user)
+        failed = await _make_item(db_session, test_user, render_status="failed", render_error="x")
+        ready = await _make_item(
+            db_session, test_user, render_status="ready", render_path="r.png", show_render=True
+        )
+        pending = await _make_item(db_session, test_user, render_status="pending")
+        archived = await _make_item(db_session, test_user, is_archived=True)
+        ids = [str(i.id) for i in (fresh, failed, ready, pending, archived)]
+        failed_id = failed.id
+
+        response = await client.post(
+            "/api/v1/items/bulk/render", json={"item_ids": ids}, headers=auth_headers
+        )
+        assert response.status_code == 200, response.text
+        body = response.json()
+        assert (body["queued"], body["already_done"], body["skipped"], body["failed"]) == (
+            2,
+            1,
+            2,
+            0,
+        )
+        queued = [c.args[1] for c in fake_queue.enqueue_job.await_args_list]
+        assert queued == ids[:2]
+        assert fake_queue.aclose.await_count == 1
+        db_session.expire_all()
+        row = await db_session.get(ClothingItem, failed_id)
+        assert row.render_status == "pending" and row.render_error is None
+
+    @pytest.mark.asyncio
+    async def test_disabled_without_bridge(
+        self, client: AsyncClient, db_session, test_user, auth_headers
+    ):
+        item = await _make_item(db_session, test_user)
+        with patch("app.api.render.rate_limit_by_user", AsyncMock()):
+            response = await client.post(
+                "/api/v1/items/bulk/render", json={"item_ids": [str(item.id)]}, headers=auth_headers
+            )
+        assert response.status_code == 503
+
+    @pytest.mark.asyncio
+    async def test_queue_down_restores_items(
+        self, client: AsyncClient, db_session, test_user, auth_headers, render_on
+    ):
+        item = await _make_item(db_session, test_user)
+        item_id = item.id
+        with patch("app.api.render.create_pool", AsyncMock(side_effect=OSError("down"))):
+            response = await client.post(
+                "/api/v1/items/bulk/render", json={"item_ids": [str(item_id)]}, headers=auth_headers
+            )
+        assert response.status_code == 200
+        assert (response.json()["queued"], response.json()["failed"]) == (0, 1)
+        db_session.expire_all()
+        row = await db_session.get(ClothingItem, item_id)
+        assert row.render_status is None and row.render_job_id is None
+
+
 class TestJob:
+    @pytest.mark.asyncio
+    async def test_usage_limit_stops_the_rest_of_the_queue(self, db_session, test_user):
+        items = [
+            await _make_item(db_session, test_user, render_status="pending", render_job_id=f"j{n}")
+            for n in range(3)
+        ]
+        ids = [i.id for i in items]
+        png = _image("PNG")
+        err = RenderQuotaError("Codex usage limit reached: try again at 2:34 AM")
+        bridge = AsyncMock(side_effect=[png, err])
+        with patch.object(render_service, "request_render", bridge):
+            results = [await run_render(db_session, ids[n], f"j{n}") for n in range(3)]
+        assert [r["status"] for r in results] == ["success", "error", "cancelled"]
+        assert bridge.await_count == 2  # the third job never reached the bridge
+        db_session.expire_all()
+        rows = [await db_session.get(ClothingItem, i) for i in ids]
+        assert rows[0].render_status == "ready"
+        for row in rows[1:]:
+            assert row.render_status == "failed" and "2:34 AM" in row.render_error
+            assert row.render_job_id is None
+
     @pytest.mark.asyncio
     async def test_success_stores_render_and_shows_it(self, db_session, test_user):
         item = await _make_item(db_session, test_user, render_status="pending", render_job_id="j1")

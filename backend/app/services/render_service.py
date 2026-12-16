@@ -34,6 +34,10 @@ class RenderError(Exception):
     """A render that failed for a reason worth showing the user."""
 
 
+class RenderQuotaError(RenderError):
+    """Codex usage limit: every other queued render of this user would fail the same way."""
+
+
 def prepare_input(image_path: str) -> bytes:
     """The real photo, upright and at most INPUT_MAX_SIDE px, as JPEG bytes."""
     source = ImageService().get_image_path(image_path)
@@ -77,7 +81,7 @@ async def request_render(jpeg: bytes) -> bytes:
         error = {}
     message = str(error.get("message") or f"Render service error {response.status_code}")
     if error.get("type") == "usage_limit":
-        raise RenderError(f"Codex usage limit reached: {message}")
+        raise RenderQuotaError(f"Codex usage limit reached: {message}")
     raise RenderError(message)
 
 
@@ -128,6 +132,18 @@ async def _mark_failed(db: AsyncSession, item_id: UUID, job_id: str, message: st
     await db.commit()
 
 
+async def _fail_pending_for_user(db: AsyncSession, user_id: UUID, message: str) -> int:
+    """Fail every queued render of the user. Their jobs then see a job-id mismatch and
+    exit without calling the bridge, so a bulk run stops spending quota at the limit."""
+    result = await db.execute(
+        update(ClothingItem)
+        .where(ClothingItem.user_id == user_id, ClothingItem.render_status == PENDING)
+        .values(render_status=FAILED, render_error=message[:500], render_job_id=None)
+    )
+    await db.commit()
+    return result.rowcount
+
+
 async def run_render(db: AsyncSession, item_id: UUID, job_id: str) -> dict:
     row = (
         await db.execute(
@@ -144,6 +160,13 @@ async def run_render(db: AsyncSession, item_id: UUID, job_id: str) -> dict:
         jpeg = await asyncio.to_thread(prepare_input, row.image_path)
         png = await request_render(jpeg)
         stored = await _store_result(db, item_id, job_id, row.user_id, png)
+    except RenderQuotaError as e:
+        logger.warning(f"Render quota reached at item {item_id}: {e}")
+        await _mark_failed(db, item_id, job_id, str(e))
+        stopped = await _fail_pending_for_user(db, row.user_id, str(e))
+        if stopped:
+            logger.info(f"Stopped {stopped} queued renders after the usage limit")
+        return {"status": "error", "error": str(e)}
     except RenderError as e:
         logger.warning(f"Render failed for item {item_id}: {e}")
         await _mark_failed(db, item_id, job_id, str(e))

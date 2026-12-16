@@ -59,7 +59,12 @@ function itemListQuery(filters: ItemFilter, page: number, pageSize: number) {
       return api.get<ItemListResponse>('/items', { params });
     },
     refetchInterval: (query: { state: { data: ItemListResponse | undefined } }) =>
-      processingPollInterval(!!query.state.data?.items?.some((item) => item.status === 'processing')),
+      processingPollInterval(
+        !!query.state.data?.items?.some(
+          // Renders keep the item's status; a queued one is only visible as render_status.
+          (item) => item.status === 'processing' || item.render_status === 'pending',
+        ),
+      ),
     // Tagging runs server-side in the worker, so it keeps going while the tab is
     // hidden. Without this the polling stops and the UI looks frozen, which reads
     // as "analysis stopped when I switched tabs".
