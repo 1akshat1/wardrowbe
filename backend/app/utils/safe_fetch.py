@@ -48,6 +48,16 @@ class Fetched:
     body: bytes
 
 
+def require_http_url(value: str | None) -> str | None:
+    """Pydantic validator: only http(s) links may be stored (they render as <a href>)."""
+    if value is None:
+        return None
+    value = value.strip()
+    if urlsplit(value).scheme not in ("http", "https"):
+        raise ValueError("Only http and https links are allowed")
+    return value
+
+
 def _check_url(url: str) -> tuple[str, int]:
     parts = urlsplit(url.strip())
     if parts.scheme not in ("http", "https"):

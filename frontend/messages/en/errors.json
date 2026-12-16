@@ -148,5 +148,7 @@
   "pageLoad": {
     "description": "We encountered an error loading this content. This might be a temporary issue.",
     "title": "Failed to load this page"
-  }
+  },
+  "LOOKUP_DISABLED": "AI lookup isn't set up on this server.",
+  "UNSAFE_URL": "That link can't be opened. Use a public http or https product page."
 }

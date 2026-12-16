@@ -3,13 +3,21 @@ from decimal import Decimal
 from typing import Any, Literal, NamedTuple
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, computed_field, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    computed_field,
+    field_validator,
+    model_validator,
+)
 
 from app.models.item import ItemStatus, ProcessingKind, TaggingStatus
 from app.schemas.color import ColorList, ColorName
 from app.schemas.outfit import Occasion
 from app.utils.errors import ErrorParams
 from app.utils.garment_vocabulary import DEFAULT_WASH_INTERVALS
+from app.utils.safe_fetch import require_http_url
 from app.utils.signed_urls import sign_image_url, sign_optional
 
 
@@ -63,6 +71,12 @@ class ItemUpdate(BaseModel):
     favorite: bool | None = None
     product_url: str | None = Field(None, max_length=1000)
     tags: ItemTags | None = None
+
+    @field_validator("product_url")
+    @classmethod
+    def _product_url_http_only(cls, value: str | None) -> str | None:
+        return require_http_url(value or None)
+
     colors: ColorList | None = None
     primary_color: ColorName | None = None
     wash_interval: int | None = None

@@ -148,5 +148,7 @@
   "pageLoad": {
     "description": "載入此內容時發生錯誤，這可能是暫時性的問題。",
     "title": "載入此頁面失敗"
-  }
+  },
+  "LOOKUP_DISABLED": "此伺服器未設定 AI 查詢。",
+  "UNSAFE_URL": "無法開啟該連結。請使用公開的 http 或 https 商品頁面。"
 }

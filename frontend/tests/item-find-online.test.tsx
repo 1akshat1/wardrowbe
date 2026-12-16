@@ -127,6 +127,21 @@ describe('ItemFindOnline', () => {
     )
   })
 
+  it('does not reopen an old AI read when the panel opens again', async () => {
+    vi.mocked(api.get).mockResolvedValue({
+      status: 'ready',
+      mode: 'read',
+      url: 'https://shop.test/p',
+      candidates: [],
+      product: { ...product, images: [], source: 'ai' },
+    })
+    setup(base)
+    open()
+    await waitFor(() => expect(api.get).toHaveBeenCalled())
+    expect(screen.queryByTestId('find-online-review')).not.toBeInTheDocument()
+    expect(screen.getByTestId('find-online')).toBeInTheDocument()
+  })
+
   it('lists AI guesses and imports the one tapped', async () => {
     vi.mocked(api.get).mockResolvedValue({
       status: 'ready',

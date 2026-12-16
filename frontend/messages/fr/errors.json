@@ -148,5 +148,7 @@
   "pageLoad": {
     "description": "Une erreur est survenue lors du chargement de ce contenu. Il s’agit peut-être d’un problème temporaire.",
     "title": "Échec du chargement de cette page"
-  }
+  },
+  "LOOKUP_DISABLED": "La recherche IA n'est pas configurée sur ce serveur.",
+  "UNSAFE_URL": "Ce lien ne peut pas être ouvert. Utilisez une page produit publique en http ou https."
 }

@@ -8,7 +8,7 @@ from uuid import UUID
 
 from arq import create_pool
 from fastapi import APIRouter, Depends, status
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 from sqlalchemy import func, select
 
 from app.api.items import MAX_ADDITIONAL_IMAGES
@@ -32,7 +32,7 @@ from app.services.render_service import PENDING, READY, RENDER_PATH_FIELDS
 from app.utils.auth import get_current_user
 from app.utils.errors import CodedHTTPException
 from app.utils.rate_limit import rate_limit_by_user
-from app.utils.safe_fetch import FetchError, UnsafeURLError
+from app.utils.safe_fetch import FetchError, UnsafeURLError, check_public_url, require_http_url
 from app.workers.queues import TAGGING_QUEUE
 from app.workers.settings import get_redis_settings
 
@@ -69,6 +69,8 @@ class AILookupState(BaseModel):
 
 
 class ApplyRequest(BaseModel):
+    _http_only = field_validator("product_url", "display_image_url")(require_http_url)
+
     # Only fields present in the request are written; send null to clear one.
     name: str | None = Field(None, max_length=100)
     brand: str | None = Field(None, max_length=100)
@@ -124,6 +126,12 @@ async def start_ai_lookup(
             status.HTTP_503_SERVICE_UNAVAILABLE, "LOOKUP_DISABLED", "AI lookup is not set up"
         )
     await _owned_item(db, item_id, current_user)
+    if request.url:
+        # Claude's web fetch runs on the bridge host, which can reach the LAN and tailnet.
+        try:
+            await check_public_url(request.url)
+        except UnsafeURLError as e:
+            raise _bad_url(e) from None
     job_id = f"lookup-{uuid.uuid4().hex}"
     state = new_state(request.mode, job_id, request.url)
     try:

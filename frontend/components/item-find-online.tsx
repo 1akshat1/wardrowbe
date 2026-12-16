@@ -91,6 +91,8 @@ export function ItemFindOnline({ item }: { item: Item }) {
   const [link, setLink] = useState('');
   const [product, setProduct] = useState<ProductInfo | null>(null);
   const [showCandidates, setShowCandidates] = useState(true);
+  // A read result lives in Redis for an hour; only take one the user asked for in this panel.
+  const [awaitingRead, setAwaitingRead] = useState<string | null>(null);
 
   const lookupLink = useLookupLink(item.id);
   const startAI = useStartAILookup(item.id);
@@ -102,10 +104,11 @@ export function ItemFindOnline({ item }: { item: Item }) {
 
   // A finished "read" lookup fills in the product under review.
   useEffect(() => {
-    if (ai?.status === 'ready' && ai.mode === 'read' && ai.product) {
+    if (ai?.status === 'ready' && ai.mode === 'read' && ai.product && ai.url === awaitingRead) {
       setProduct((current) => mergeProduct(current, ai.product as ProductInfo));
+      setAwaitingRead(null);
     }
-  }, [ai?.status, ai?.mode, ai?.product]);
+  }, [ai?.status, ai?.mode, ai?.product, ai?.url, awaitingRead]);
 
   const fail = (error: unknown) => toast.error(describeError(error, t('failed')));
 
@@ -137,7 +140,10 @@ export function ItemFindOnline({ item }: { item: Item }) {
     startAI.mutate({ mode: 'guess' }, { onError: fail });
   };
 
-  const readWithAI = (url: string) => startAI.mutate({ mode: 'read', url }, { onError: fail });
+  const readWithAI = (url: string) => {
+    setAwaitingRead(url);
+    startAI.mutate({ mode: 'read', url }, { onError: fail });
+  };
 
   if (!open) {
     return (
@@ -164,7 +170,7 @@ export function ItemFindOnline({ item }: { item: Item }) {
         product={product}
         aiEnabled={aiEnabled}
         aiReading={aiPending && ai?.mode === 'read'}
-        aiError={ai?.status === 'failed' && ai.mode === 'read' ? ai.error : null}
+        aiError={ai?.status === 'failed' && ai.mode === 'read' && ai.url === product.url ? ai.error : null}
         onReadWithAI={() => readWithAI(product.url)}
         onBack={() => setProduct(null)}
         onDone={() => {

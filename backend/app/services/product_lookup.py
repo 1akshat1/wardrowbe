@@ -310,16 +310,16 @@ def build_prompt(mode: LookupMode, item: ClothingItem, url: str | None) -> str:
 
 
 def _extract_json(text: str) -> dict:
-    match = re.search(r"\{.*\}", text, re.DOTALL)
-    if not match:
-        raise LookupError("The AI's answer had no result in it")
-    try:
-        data = json.loads(match.group(0))
-    except json.JSONDecodeError:
-        raise LookupError("The AI's answer could not be read") from None
-    if not isinstance(data, dict):
-        raise LookupError("The AI's answer could not be read")
-    return data
+    """The first JSON object in the answer; models sometimes add prose or a source list."""
+    decoder = json.JSONDecoder()
+    for match in re.finditer(r"\{", text):
+        try:
+            data, _ = decoder.raw_decode(text, match.start())
+        except json.JSONDecodeError:
+            continue
+        if isinstance(data, dict):
+            return data
+    raise LookupError("The AI's answer could not be read")
 
 
 def parse_guess(text: str) -> list[Candidate]:

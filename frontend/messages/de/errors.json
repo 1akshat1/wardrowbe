@@ -148,5 +148,7 @@
   "pageLoad": {
     "description": "Beim Laden dieses Inhalts ist ein Fehler aufgetreten. Möglicherweise ist es nur ein vorübergehendes Problem.",
     "title": "Seite konnte nicht geladen werden"
-  }
+  },
+  "LOOKUP_DISABLED": "Die KI-Suche ist auf diesem Server nicht eingerichtet.",
+  "UNSAFE_URL": "Dieser Link kann nicht geöffnet werden. Nutze eine öffentliche http- oder https-Produktseite."
 }

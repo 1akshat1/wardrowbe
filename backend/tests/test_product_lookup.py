@@ -220,6 +220,10 @@ class TestAIParsing:
         )
         assert (info.name, info.brand, info.price, info.source) == ("Tee", "X", Decimal("25"), "ai")
 
+    def test_trailing_source_list_is_ignored(self):
+        text = '{"candidates":[{"title":"T","url":"https://u.test/p"}]}\n\nSources:\n- [T](https://u.test/p) {x}'
+        assert [c.url for c in parse_guess(text)] == ["https://u.test/p"]
+
     def test_unreadable_answer_raises(self):
         with pytest.raises(LookupError):
             parse_guess("no json here")
@@ -349,6 +353,42 @@ class TestEndpoints:
             assert args.kwargs["_queue_name"] == "arq:tagging"
             poll = await client.get(f"/api/v1/items/{item.id}/lookup/ai", headers=auth_headers)
         assert poll.json()["status"] == "pending"
+
+    @pytest.mark.asyncio
+    async def test_ai_read_refuses_private_address(
+        self,
+        client: AsyncClient,
+        db_session,
+        test_user,
+        auth_headers,
+        no_rate_limit,
+        monkeypatch,
+        public_dns,
+    ):
+        monkeypatch.setattr(get_settings(), "lookup_bridge_url", "http://bridge.test:8765")
+        public_dns["octoprint.test"] = {"100.64.0.7"}
+        item = await _make_item(db_session, test_user)
+        with patch("app.api.product_lookup.create_pool", AsyncMock()) as pool:
+            response = await client.post(
+                f"/api/v1/items/{item.id}/lookup/ai",
+                json={"mode": "read", "url": "https://octoprint.test/api"},
+                headers=auth_headers,
+            )
+        assert response.status_code == 400
+        assert response.json()["error_code"] == "UNSAFE_URL"
+        pool.assert_not_awaited()
+
+    @pytest.mark.asyncio
+    async def test_product_url_must_be_http(
+        self, client: AsyncClient, db_session, test_user, auth_headers, no_rate_limit
+    ):
+        item = await _make_item(db_session, test_user)
+        bad = {"product_url": "javascript:alert(1)"}
+        apply = await client.post(
+            f"/api/v1/items/{item.id}/lookup/apply", json=bad, headers=auth_headers
+        )
+        edit = await client.patch(f"/api/v1/items/{item.id}", json=bad, headers=auth_headers)
+        assert apply.status_code == 422 and edit.status_code == 422
 
     @pytest.mark.asyncio
     async def test_read_mode_needs_url(
