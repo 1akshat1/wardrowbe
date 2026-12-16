@@ -397,6 +397,18 @@ class BulkAnalyzeResponse(BulkBatchResponse):
     errors: list[str] = Field(default_factory=list)
 
 
+class BulkRenderRequest(BulkSelectionRequest):
+    pass
+
+
+class BulkRenderResponse(BulkBatchResponse):
+    queued: int
+    skipped: int = 0
+    already_done: int = 0
+    failed: int = 0
+    errors: list[str] = Field(default_factory=list)
+
+
 class BulkCancelAnalysisRequest(BulkSelectionRequest):
     pass
 

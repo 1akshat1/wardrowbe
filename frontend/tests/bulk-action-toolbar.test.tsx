@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { BulkActionToolbar, type BulkSelection } from '@/components/bulk-action-toolbar'
 
@@ -31,5 +31,37 @@ describe('BulkActionToolbar select-all label', () => {
 
     expect(screen.getByText(label)).toBeInTheDocument()
     expect(screen.queryByText('bulkActions.selectAllMatching') !== null).toBe(offersMatching)
+  })
+})
+
+describe('BulkActionToolbar create clean images', () => {
+  const selection: BulkSelection = { mode: 'some', selectedIds: ids(3), excludedIds: none }
+  const renderWith = (onCreateRenders?: () => void) =>
+    render(
+      <BulkActionToolbar
+        selection={selection}
+        totalItems={10}
+        pageItems={10}
+        onSelectAll={vi.fn()}
+        onSelectAllMatching={vi.fn()}
+        onClear={vi.fn()}
+        onDelete={vi.fn()}
+        onCreateRenders={onCreateRenders}
+      />,
+    )
+
+  it('is hidden when renders are not set up', () => {
+    renderWith(undefined)
+    expect(screen.queryByTestId('bulk-create-renders')).toBeNull()
+  })
+
+  it('asks before queueing, then queues', async () => {
+    const onCreateRenders = vi.fn()
+    renderWith(onCreateRenders)
+    fireEvent.click(screen.getByTestId('bulk-create-renders'))
+    expect(onCreateRenders).not.toHaveBeenCalled()
+    expect(await screen.findByText('bulkActions.createRendersConfirmDescription')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'bulkActions.createRenders' }))
+    expect(onCreateRenders).toHaveBeenCalledTimes(1)
   })
 })

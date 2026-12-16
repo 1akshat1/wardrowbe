@@ -30,6 +30,7 @@ import { AnalysisQueuePanel } from '@/components/analysis-queue-panel';
 import { useAiUiEnabled } from '@/lib/hooks/use-features';
 import { ItemDetailDialog } from '@/components/item-detail-dialog';
 import { BulkActionToolbar, BulkSelection } from '@/components/bulk-action-toolbar';
+import { useBulkRender, useRenderEnabled } from '@/lib/hooks/use-render';
 import { useItems, useItem, useItemTypes, useReanalyzeItem, useCancelAnalysis, useBulkDeleteItems, useBulkReanalyzeItems, useBulkCancelAnalysis, useBulkRotateItems, useBulkRemoveBackgroundItems, useRemoveBackground, useTaggingProgress, BulkItemFilters, BulkOperationParams, tagProcessingLabel, formatAnalyzingElapsed, deriveQueueSummary } from '@/lib/hooks/use-items';
 import { useUserTimezone } from '@/lib/hooks/use-user';
 import { usePreferences } from '@/lib/hooks/use-preferences';
@@ -450,6 +451,8 @@ export default function WardrobePage() {
   const bulkRotate = useBulkRotateItems();
   const bulkRemoveBackground = useBulkRemoveBackgroundItems();
   const removeBackground = useRemoveBackground();
+  const bulkRender = useBulkRender();
+  const renderEnabled = useRenderEnabled();
   const aiUiEnabled = useAiUiEnabled();
 
   const items = data?.items || [];
@@ -660,6 +663,28 @@ export default function WardrobePage() {
       handleClearSelection();
     } catch {
       toast.error(t('bulkActions.removeBackgroundError'));
+    }
+  };
+
+  const handleBulkCreateRenders = async () => {
+    const params = getBulkParams();
+    try {
+      const result = await bulkRender.mutateAsync(params);
+      if (result.queued > 0) {
+        toast.success(t('bulkActions.createRendersQueued', { count: result.queued }));
+      }
+      if (result.already_done > 0) {
+        toast.info(t('bulkActions.createRendersAlreadyDone', { count: result.already_done }));
+      }
+      if (result.skipped > 0) {
+        toast.info(t('bulkActions.createRendersSkipped', { count: result.skipped }));
+      }
+      if (result.failed > 0) {
+        toast.error(t('bulkActions.createRendersPartialFailed', { count: result.failed }));
+      }
+      handleClearSelection();
+    } catch {
+      toast.error(t('bulkActions.createRendersError'));
     }
   };
 
@@ -975,11 +1000,13 @@ export default function WardrobePage() {
         onReanalyze={aiUiEnabled ? handleBulkReanalyze : undefined}
         onRotate={handleBulkRotate}
         onRemoveBackground={handleBulkRemoveBackground}
+        onCreateRenders={renderEnabled ? handleBulkCreateRenders : undefined}
         onExport={() => setExportDialogOpen(true)}
         isDeleting={bulkDelete.isPending}
         isReanalyzing={bulkReanalyze.isPending}
         isRotating={bulkRotate.isPending}
         isRemovingBackground={bulkRemoveBackground.isPending}
+        isCreatingRenders={bulkRender.isPending}
         variant="items"
         pagination={{ page, pageSize, onPageChange: handlePageChange }}
       />

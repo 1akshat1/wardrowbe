@@ -1,6 +1,6 @@
 'use client';
 
-import { X, Trash2, RefreshCw, Loader2, CheckSquare, Square, MinusSquare, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, RotateCcw, RotateCw, Eraser, Download } from 'lucide-react';
+import { X, Trash2, RefreshCw, Loader2, CheckSquare, Square, MinusSquare, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, RotateCcw, RotateCw, Eraser, Download, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   AlertDialog,
@@ -34,11 +34,13 @@ interface BulkActionToolbarProps {
   onReanalyze?: () => void;
   onRotate?: (direction: 'cw' | 'ccw') => void;
   onRemoveBackground?: () => void;
+  onCreateRenders?: () => void;
   onExport?: () => void;
   isDeleting?: boolean;
   isReanalyzing?: boolean;
   isRotating?: boolean;
   isRemovingBackground?: boolean;
+  isCreatingRenders?: boolean;
   variant?: BulkDeleteVariant;
   pagination?: BulkToolbarPagination;
 }
@@ -60,11 +62,13 @@ export function BulkActionToolbar({
   onReanalyze,
   onRotate,
   onRemoveBackground,
+  onCreateRenders,
   onExport,
   isDeleting = false,
   isReanalyzing = false,
   isRotating = false,
   isRemovingBackground = false,
+  isCreatingRenders = false,
   variant = 'items',
   pagination,
 }: BulkActionToolbarProps) {
@@ -243,11 +247,48 @@ export function BulkActionToolbar({
               </AlertDialogContent>
             </AlertDialog>
           )}
+          {onCreateRenders && (
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="h-8 w-8 shrink-0"
+                  disabled={isCreatingRenders}
+                  aria-label={tWardrobe('bulkActions.createRenders')}
+                  data-testid="bulk-create-renders"
+                >
+                  {isCreatingRenders ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Sparkles className="h-4 w-4" />
+                  )}
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>
+                    {tWardrobe('bulkActions.createRendersConfirmTitle', { count: selectedCount })}
+                  </AlertDialogTitle>
+                  <AlertDialogDescription>
+                    {tWardrobe('bulkActions.createRendersConfirmDescription')}
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>{t('cancel')}</AlertDialogCancel>
+                  <AlertDialogAction onClick={onCreateRenders}>
+                    {tWardrobe('bulkActions.createRenders')}
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+          )}
           {onExport && (
             <Button
               variant="outline"
               size="icon"
-              className="h-8 w-8 shrink-0"
+              // Phones: the page header has the same export button; this keeps the bar on screen.
+              className="h-8 w-8 shrink-0 hidden sm:inline-flex"
               onClick={onExport}
               aria-label={tWardrobe('actions.export')}
             >

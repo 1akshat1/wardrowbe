@@ -8,6 +8,8 @@ import { queryKeys } from '@/lib/hooks/query-keys';
 import { useFeatures } from '@/lib/hooks/use-features';
 import { applySessionToken } from '@/lib/hooks/use-session-token';
 import type { Item, ItemListResponse } from '@/lib/types';
+import type { BulkBatchResponse } from '@/lib/bulk-batches';
+import { drainBulkAction, type BulkOperationParams } from '@/lib/hooks/use-items';
 
 export const RENDER_POLL_MS = 5000;
 
@@ -67,4 +69,30 @@ export function useRenderPoll(itemId: string, pending: boolean) {
   useEffect(() => {
     if (data) putItem(queryClient, data);
   }, [data, queryClient]);
+}
+
+export interface BulkRenderResponse extends BulkBatchResponse {
+  queued: number;
+  skipped: number;
+  already_done: number;
+  failed: number;
+}
+
+// Queues renders for a selection. Items that already have a render or are rendering are
+// skipped server-side, so a bulk run never spends Codex quota on a redo.
+export function useBulkRender() {
+  const queryClient = useQueryClient();
+  const { data: session } = useSession();
+  return useMutation({
+    mutationFn: (params: BulkOperationParams) => {
+      applySessionToken(session);
+      return drainBulkAction<BulkRenderResponse>('/items/bulk/render', params, [
+        'queued',
+        'skipped',
+        'already_done',
+        'failed',
+      ]);
+    },
+    onSettled: () => queryClient.invalidateQueries({ queryKey: queryKeys.items.all }),
+  });
 }

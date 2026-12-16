@@ -298,7 +298,7 @@ async def get_analytics(
             name=item.name,
             type=item.type,
             primary_color=item.primary_color,
-            thumbnail_path=item.thumbnail_path,
+            thumbnail_path=item.display_thumbnail_path,
             wear_count=item.wear_count,
             last_worn_at=item.last_worn_at,
         )
@@ -312,7 +312,7 @@ async def get_analytics(
             name=item.name,
             type=item.type,
             primary_color=item.primary_color,
-            thumbnail_path=item.thumbnail_path,
+            thumbnail_path=item.display_thumbnail_path,
             wear_count=item.wear_count,
             last_worn_at=item.last_worn_at,
         )
@@ -328,7 +328,7 @@ async def get_analytics(
             name=item.name,
             type=item.type,
             primary_color=item.primary_color,
-            thumbnail_path=item.thumbnail_path,
+            thumbnail_path=item.display_thumbnail_path,
             wear_count=item.wear_count,
             last_worn_at=item.last_worn_at,
         )

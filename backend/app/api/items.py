@@ -1459,7 +1459,7 @@ async def get_item_history(
                         "id": str(oi.item.id),
                         "type": oi.item.type,
                         "name": oi.item.name,
-                        "thumbnail_url": sign_optional(oi.item.thumbnail_path),
+                        "thumbnail_url": sign_optional(oi.item.display_thumbnail_path),
                     }
                     for oi in sorted(h.outfit.items, key=lambda x: x.position)
                 ],
